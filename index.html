@@ -1,64 +1,631 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<title>72 字大考高頻版｜一人一台載具學習單</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>2027 Keywords Word Search｜翰林 III B3L1–B3L6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Marcellus&family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} body{margin:0;background:#e9e2d2;color:#343a6b;
- font-family:"Bpmf Huninn","Nunito","Noto Sans TC",sans-serif}
-.page{width:210mm;min-height:297mm;margin:10mm auto;background:#f7f1e3;padding:11mm 13mm;
- box-shadow:0 2px 14px rgba(0,0,0,.18)}
-h1{font-family:Georgia,"Noto Serif TC",serif;font-weight:400;text-align:center;font-size:26px;margin:0;line-height:1.35}
-.sub{text-align:center;font-size:15.5px;margin:5px 0 10px}
-.how{font-size:14.5px;line-height:1.7;background:rgba(255,255,255,.45);border:1.5px solid #c9c2ab;
- border-radius:10px;padding:8px 14px;margin-bottom:10px}
-.how b{color:#b45309}
-.grid{text-align:center;font-family:Georgia,serif}
-.grow{display:flex;justify-content:center}
-.grow span{display:flex;align-items:center;justify-content:center}
-.grow span.hit{background:#f2cf7e;border-radius:4px;font-weight:700}
-.names{font-size:15px;margin:8px 0}
-.line{display:inline-block;border-bottom:1.5px solid #343a6b;min-width:130px}
-.foot{text-align:center;color:#6e708c;font-size:12.5px;margin-top:8px;line-height:1.7}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{border:1.2px solid #c9c2ab;padding:0 7px;height:31px;text-align:left;vertical-align:middle}
-th{background:#efe6cd;height:34px}
-td.write{background:rgba(255,255,255,.55)}
-td.ctr,th.ctr{text-align:center}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.warn{color:#9a3b2e;font-weight:700}
-.keytable td{height:24px;font-size:13.5px}
-@media print{body{background:#fff}.page{margin:0;box-shadow:none;width:auto;min-height:auto;
- page-break-after:always;padding:9mm 11mm}@page{size:A4;margin:0}}
+  :root{color-scheme:light;--bg:#f7f1e3;--ink:#343a6b;--muted:#6e708c;--card:#fffaf0;--line:#d8cfb4;
+        --gold:#f2cf7e;--gold-ink:#6b4e12;--teal:#bfe3d8;--teal-ink:#14532d;--sel:#c7d2fe;--accent:#b45309}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Bpmf Huninn","Nunito","Noto Sans TC",system-ui,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+  h1{font-family:"Marcellus",Georgia,serif;font-weight:400;text-align:center;
+     font-size:clamp(26px,5vw,42px);line-height:1.3;margin:8px 0 2px}
+  .sub{text-align:center;font-size:clamp(15px,2.6vw,19px);margin:4px 0 14px}
+  .how{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+       padding:12px 16px;font-size:15.5px;line-height:1.7;margin-bottom:12px}
+  .how b{color:var(--accent)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+  .pill{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+        padding:6px 14px;font-weight:800;font-size:15px}
+  button{font:inherit;font-weight:800;border:1.5px solid var(--ink);background:var(--ink);color:#fff;
+         border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
+  button.ghost{background:var(--card);color:var(--ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:active{transform:scale(.97)}
+  .progress{height:10px;background:#e7ddc4;border-radius:99px;overflow:hidden;margin:6px 0 12px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d97706,#059669);transition:width .4s}
+  #grid{display:grid;gap:1px;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;
+        background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 6px}
+  .cell{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;
+        border-radius:5px;cursor:pointer;line-height:1}
+  .cell.sel{background:var(--sel)}
+  .cell.pending{background:var(--sel);outline:2px solid var(--ink)}
+  .cell.found{background:var(--teal);color:var(--teal-ink);font-weight:700}
+  .cell.keyword{background:var(--gold);color:var(--gold-ink);font-weight:700}
+  .cell.hintcell{animation:pulse .5s ease-in-out 4}
+  @keyframes pulse{50%{background:#fca5a5;transform:scale(1.25)}}
+  .shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  #toast{min-height:34px;text-align:center;font-size:17px;font-weight:800;margin:10px 0 2px}
+  #toast .zh{font-weight:400}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+  .card h2{margin:0 0 8px;font-size:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:7px 14px;font-weight:900;font-size:17px}
+  .chip small{font-weight:400;font-size:13px}
+  button.mode.on{background:var(--accent);border-color:var(--accent)}
+  #guidePanel{text-align:center}
+  #guideClue{font-size:21px;font-weight:900}
+  #guideBlanks{font-family:Georgia,serif;font-size:24px;letter-spacing:6px;margin:4px 0}
+  #guideCopyInput{font:inherit;font-size:19px;font-weight:800;text-align:center;border:2px solid var(--ink);
+    border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink);width:min(320px,80%)}
+  textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;
+           padding:10px;background:#fff;color:var(--ink);min-height:64px}
+  .bank{display:none}
+  .bank.open{display:block}
+  .lesgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 20px}
+  .les h3{margin:8px 0 4px;font-size:15px}
+  .les .w{display:inline-block;margin:2px 3px;padding:3px 9px;border:1.5px solid var(--line);
+          border-radius:999px;font-size:14px;background:#fff}
+  .les .w.done{background:var(--teal);color:var(--teal-ink);text-decoration:line-through}
+  .les .w.keydone{background:var(--gold);color:var(--gold-ink)}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.7}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+  .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(640deg);opacity:.15}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The first three words you see<br>are your keywords for 2027</h1>
+  <div class="sub">最先看到的三個英文單字，就是你 2027 的關鍵字</div>
 
-table.rec td{height:var(--rh);background:rgba(255,255,255,.55)}
-table.rec th{height:30px}
-.kw{font-size:15.5px;line-height:2}
-:root{--rh:20.5px}</style></head><body>
+  <div class="how">
+    <b>Step 1</b> Don't search on purpose — drag across (or tap the first and last letters of) the first
+    <b>three</b> words your eyes catch. They are your keywords for 2027!
+    不要刻意找，拖曳圈出（或點頭尾字母）你最先看到的三個單字，那就是你 2027 的關鍵字！<br>
+    <span style="color:var(--muted)">Note 附註（Step 2 說明）：Words go <b>left to right →</b> or
+    <b>top to bottom ↓</b>; phrases have no space (MAKESURE = make sure).
+    單字方向只有 → 和 ↓，片語不留空格。</span><br>
+    <span style="color:var(--muted)">🎧 <b>Guided Practice 聽音找字練習</b>：聽發音＋看詞性中文線索，
+    在字陣找出單字，再抄寫下來。Listen, find the word, then copy it down.</span>
+  </div>
 
-<section class="page">
-<h1>Final Review — Listen, Find &amp; Copy It Down</h1>
-<div class="sub">期末總複習 · 72 字大考高頻版 · 翰林技高英文 III B3L1–B3L6 · 一人一台載具，一張學習單</div>
-<div class="names">Name 姓名：<span class="line"></span>　Class 班級：<span class="line" style="min-width:80px"></span>　No. 座號：<span class="line" style="min-width:60px"></span></div>
-<div class="kw">
-<b>Warm-up</b> My 2027 keywords 我的關鍵字：1. <span class="line" style="min-width:110px"></span>
-2. <span class="line" style="min-width:110px"></span> 3. <span class="line" style="min-width:110px"></span><br>
-In 2027, I want to <span class="line" style="min-width:300px"></span> because <span class="line" style="min-width:220px"></span>
+  <div class="bar">
+    <button class="mode on" id="modeKwBtn" type="button">✨ 2027 Keywords 找關鍵字</button>
+    <button class="mode ghost" id="modeGuideBtn" type="button">🎧 Guided Practice 聽音找字</button>
+  </div>
+
+  <section class="card" id="guidePanel" hidden style="margin:0 0 12px">
+    <div class="bar" style="margin-top:0">
+      <button class="mode on" id="set48Btn" type="button">48 字</button>
+      <button class="mode ghost" id="set72Btn" type="button">72 字大考高頻</button>
+    </div>
+    <div id="guideClue"></div>
+    <div id="guideBlanks"></div>
+    <div class="bar">
+      <button id="guideListen" type="button">🔊 Listen 聽發音</button>
+      <button class="ghost" id="guideHint" type="button">💡 Hint 提示</button>
+      <button class="ghost" id="guideSkip" type="button">⏭ Skip 跳過</button>
+    </div>
+    <div id="guideCopy" hidden>
+      <p style="margin:6px 0;font-weight:800">✍️ Now copy it down 抄寫下來（打在這裡，也寫到學習單上）：</p>
+      <input id="guideCopyInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button id="guideCopyBtn" type="button">Check 檢查</button>
+    </div>
+  </section>
+
+  <div class="bar">
+    <span class="pill" id="count">Keywords 關鍵字：0 / 3</span>
+    <span class="pill" id="hints">Hints 提示：0</span>
+    <button class="ghost" id="hintBtn" type="button">💡 Hint 提示</button>
+    <button class="ghost" id="shuffleBtn" type="button">🔀 New Puzzle 換一張</button>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+
+  <div id="grid" aria-label="word search grid"></div>
+  <div id="toast">👀 Look at the grid… 你最先看到哪個字？</div>
+  <div class="bar"><button class="ghost" id="speakBtn" type="button" disabled>🔊 Listen 聽發音</button></div>
+
+  <section class="card" id="keyCard" hidden>
+    <h2>✨ Your 2027 Keywords 你的 2027 關鍵字</h2>
+    <div class="chips" id="keyChips"></div>
+    <p style="margin:12px 0 6px">Write one sentence 用其中一個關鍵字寫一句話：<br>
+    <span style="color:var(--muted)">In 2027, I want to … because …</span></p>
+    <textarea id="sentence" placeholder="In 2027, I want to … because …"></textarea>
+    <div class="bar" style="justify-content:flex-start">
+      <button id="copyBtn" type="button">📋 Copy My Result 複製我的結果</button>
+      <span id="copyMsg" style="font-weight:800"></span>
+    </div>
+  </section>
+
+  <div class="foot">翰林技高英文 III · B3L1–B3L6 · 選字為正向／中性字詞，負面字（disaster、debt、guilty 等）不列入<br>
+  結果只顯示在畫面上，不會下載檔案到這台裝置；要交作業請按「複製我的結果」貼到指定位置。</div>
 </div>
-<div class="how">
-<b>Guided Practice 聽音找字：</b>Open the interactive page and choose <b>🎧 Guided Practice</b>.
-<b>Listen</b> to the word, <b>find</b> it in the grid, then <b>copy it down</b> below — word, part of speech and Chinese.
-打開互動頁選「聽音找字」：聽發音、在字陣找出單字，再把單字、詞性、中文抄寫到下表，並在載具上輸入檢查。
-卡住就按 Hint 提示，不要茫然亂找。共 72 字，順序每個人不同，照你完成的順序記錄即可。
-</div>
-<div class="twocol"><table class="rec"><tr><th class="ctr">#</th><th>Word — copy it down 抄寫單字</th><th>詞性 POS</th><th>中文</th><th class="ctr">✓</th></tr><tr><td class="ctr">1</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">2</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">3</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">4</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">5</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">6</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">7</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">8</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">9</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">10</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">11</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">12</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">13</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">14</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">15</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">16</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">17</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">18</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">19</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">20</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">21</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">22</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">23</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">24</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">25</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">26</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">27</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">28</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">29</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">30</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">31</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">32</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">33</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">34</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">35</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">36</td><td></td><td></td><td></td><td class="ctr">☐</td></tr></table><table class="rec"><tr><th class="ctr">#</th><th>Word — copy it down 抄寫單字</th><th>詞性 POS</th><th>中文</th><th class="ctr">✓</th></tr><tr><td class="ctr">37</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">38</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">39</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">40</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">41</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">42</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">43</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">44</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">45</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">46</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">47</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">48</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">49</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">50</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">51</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">52</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">53</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">54</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">55</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">56</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">57</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">58</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">59</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">60</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">61</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">62</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">63</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">64</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">65</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">66</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">67</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">68</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">69</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">70</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">71</td><td></td><td></td><td></td><td class="ctr">☐</td></tr><tr><td class="ctr">72</td><td></td><td></td><td></td><td class="ctr">☐</td></tr></table></div>
-<div class="foot">Finished? Count your words: ______ / 72. 完成後數一數你抄了幾個字，再和同學互相抽問 5 個單字。</div>
-</section>
 
-<section class="page">
-<h1>Teacher Key 老師答案頁</h1>
-<div class="sub warn">請勿發給學生 · Do not hand this page to students（學生順序隨機，依課別查核）</div>
-<div class="twocol" style="grid-template-columns:1fr 1fr 1fr"><div><h3 style="margin:6px 0 3px">B3L1</h3><table class="keytable"><tr><td><b>prepared</b></td><td class="ctr">adj.</td><td>準備好的</td></tr><tr><td><b>preparation</b></td><td class="ctr">n.</td><td>準備，預備</td></tr><tr><td><b>survive</b></td><td class="ctr">v.</td><td>生存，存活</td></tr><tr><td><b>essential</b></td><td class="ctr">adj.</td><td>必要的</td></tr><tr><td><b>preserve</b></td><td class="ctr">v.</td><td>保存，維護</td></tr><tr><td><b>option</b></td><td class="ctr">n.</td><td>選擇</td></tr><tr><td><b>update</b></td><td class="ctr">v.</td><td>更新</td></tr><tr><td><b>make sure</b></td><td class="ctr">phr.</td><td>確定，確保</td></tr><tr><td><b>disaster</b></td><td class="ctr">n.</td><td>災難</td></tr><tr><td><b>emergency</b></td><td class="ctr">n.</td><td>緊急情況</td></tr><tr><td><b>warning</b></td><td class="ctr">n.</td><td>警告</td></tr><tr><td><b>react</b></td><td class="ctr">v.</td><td>反應</td></tr></table></div><div><h3 style="margin:6px 0 3px">B3L2</h3><table class="keytable"><tr><td><b>passion</b></td><td class="ctr">n.</td><td>熱情</td></tr><tr><td><b>elegance</b></td><td class="ctr">n.</td><td>優雅</td></tr><tr><td><b>intelligence</b></td><td class="ctr">n.</td><td>智慧</td></tr><tr><td><b>express</b></td><td class="ctr">v.</td><td>表達</td></tr><tr><td><b>realize</b></td><td class="ctr">v.</td><td>理解，意識到</td></tr><tr><td><b>discovery</b></td><td class="ctr">n.</td><td>發現</td></tr><tr><td><b>research</b></td><td class="ctr">n. / v.</td><td>研究，調查</td></tr><tr><td><b>judgment</b></td><td class="ctr">n.</td><td>判斷</td></tr><tr><td><b>prefer</b></td><td class="ctr">v.</td><td>較喜歡，寧可</td></tr><tr><td><b>specific</b></td><td class="ctr">adj.</td><td>特定的，明確的</td></tr><tr><td><b>major</b></td><td class="ctr">adj.</td><td>主要的，重大的</td></tr><tr><td><b>discuss</b></td><td class="ctr">v.</td><td>討論</td></tr></table></div><div><h3 style="margin:6px 0 3px">B3L3</h3><table class="keytable"><tr><td><b>wealthy</b></td><td class="ctr">adj.</td><td>富裕的</td></tr><tr><td><b>valuable</b></td><td class="ctr">adj.</td><td>寶貴的</td></tr><tr><td><b>influential</b></td><td class="ctr">adj.</td><td>有影響力的</td></tr><tr><td><b>sparkling</b></td><td class="ctr">adj.</td><td>閃閃發光的</td></tr><tr><td><b>admire</b></td><td class="ctr">v.</td><td>欣賞，敬佩</td></tr><tr><td><b>praise</b></td><td class="ctr">v. / n.</td><td>稱讚</td></tr><tr><td><b>charming</b></td><td class="ctr">adj.</td><td>迷人的，有魅力的</td></tr><tr><td><b>dare</b></td><td class="ctr">v.</td><td>敢於</td></tr><tr><td><b>wonder</b></td><td class="ctr">v.</td><td>想知道，納悶</td></tr><tr><td><b>suggestion</b></td><td class="ctr">n.</td><td>建議</td></tr><tr><td><b>debt</b></td><td class="ctr">n.</td><td>負債</td></tr><tr><td><b>poverty</b></td><td class="ctr">n.</td><td>貧困，貧窮</td></tr></table></div><div><h3 style="margin:6px 0 3px">B3L4</h3><table class="keytable"><tr><td><b>reliable</b></td><td class="ctr">adj.</td><td>可信賴的</td></tr><tr><td><b>aware</b></td><td class="ctr">adj.</td><td>意識到的，知道的</td></tr><tr><td><b>apologize</b></td><td class="ctr">v.</td><td>道歉</td></tr><tr><td><b>permission</b></td><td class="ctr">n.</td><td>允許，許可</td></tr><tr><td><b>behavior</b></td><td class="ctr">n.</td><td>行為，舉止</td></tr><tr><td><b>physical</b></td><td class="ctr">adj.</td><td>身體的</td></tr><tr><td><b>legal</b></td><td class="ctr">adj.</td><td>合法的</td></tr><tr><td><b>issue</b></td><td class="ctr">n.</td><td>問題，議題</td></tr><tr><td><b>guilty</b></td><td class="ctr">adj.</td><td>有罪的；內疚的</td></tr><tr><td><b>insult</b></td><td class="ctr">v. / n.</td><td>侮辱，辱罵</td></tr><tr><td><b>refuse</b></td><td class="ctr">v.</td><td>拒絕</td></tr><tr><td><b>gender</b></td><td class="ctr">n.</td><td>性別</td></tr></table></div><div><h3 style="margin:6px 0 3px">B3L5</h3><table class="keytable"><tr><td><b>nutrition</b></td><td class="ctr">n.</td><td>營養</td></tr><tr><td><b>flavor</b></td><td class="ctr">n.</td><td>風味</td></tr><tr><td><b>fond</b></td><td class="ctr">adj.</td><td>喜愛的</td></tr><tr><td><b>prove</b></td><td class="ctr">v.</td><td>證明</td></tr><tr><td><b>various</b></td><td class="ctr">adj.</td><td>各式各樣的</td></tr><tr><td><b>survey</b></td><td class="ctr">n. / v.</td><td>調查</td></tr><tr><td><b>cut down</b></td><td class="ctr">phr. v.</td><td>減少</td></tr><tr><td><b>over time</b></td><td class="ctr">phr.</td><td>逐漸</td></tr><tr><td><b>consume</b></td><td class="ctr">v.</td><td>攝取；消耗</td></tr><tr><td><b>contain</b></td><td class="ctr">v.</td><td>包含</td></tr><tr><td><b>disease</b></td><td class="ctr">n.</td><td>疾病</td></tr><tr><td><b>anxious</b></td><td class="ctr">adj.</td><td>焦慮的</td></tr></table></div><div><h3 style="margin:6px 0 3px">B3L6</h3><table class="keytable"><tr><td><b>explore</b></td><td class="ctr">v.</td><td>探索</td></tr><tr><td><b>fantastic</b></td><td class="ctr">adj.</td><td>極好的</td></tr><tr><td><b>effort</b></td><td class="ctr">n.</td><td>心力，努力</td></tr><tr><td><b>fit</b></td><td class="ctr">adj.</td><td>健壯的，健康的</td></tr><tr><td><b>attractive</b></td><td class="ctr">adj.</td><td>吸引人的</td></tr><tr><td><b>advantage</b></td><td class="ctr">n.</td><td>好處，優勢</td></tr><tr><td><b>challenging</b></td><td class="ctr">adj.</td><td>具有挑戰性的</td></tr><tr><td><b>professional</b></td><td class="ctr">adj. / n.</td><td>專業的</td></tr><tr><td><b>deadline</b></td><td class="ctr">n.</td><td>截止日期</td></tr><tr><td><b>requirement</b></td><td class="ctr">n.</td><td>必要條件，要求</td></tr><tr><td><b>consider</b></td><td class="ctr">v.</td><td>考慮</td></tr><tr><td><b>opinion</b></td><td class="ctr">n.</td><td>意見，看法</td></tr></table></div></div>
-<div class="foot">72 字大考高頻版，共 72 字。查核重點：拼字正確、詞性與中文對得上；抄寫順序不拘。</div>
-</section>
-</body></html>
+<script>
+"use strict";
+var DATA = {"selected": [{"word": "prepared", "zh": "準備好的", "lesson": "L1", "pos": "adj."}, {"word": "preparation", "zh": "準備，預備", "lesson": "L1", "pos": "n."}, {"word": "survive", "zh": "生存，存活", "lesson": "L1", "pos": "v."}, {"word": "essential", "zh": "必要的", "lesson": "L1", "pos": "adj."}, {"word": "preserve", "zh": "保存，維護", "lesson": "L1", "pos": "v."}, {"word": "option", "zh": "選擇", "lesson": "L1", "pos": "n."}, {"word": "update", "zh": "更新", "lesson": "L1", "pos": "v."}, {"word": "make sure", "zh": "確定，確保", "lesson": "L1", "pos": "phr."}, {"word": "passion", "zh": "熱情", "lesson": "L2", "pos": "n."}, {"word": "elegance", "zh": "優雅", "lesson": "L2", "pos": "n."}, {"word": "intelligence", "zh": "智慧", "lesson": "L2", "pos": "n."}, {"word": "express", "zh": "表達", "lesson": "L2", "pos": "v."}, {"word": "realize", "zh": "理解，意識到", "lesson": "L2", "pos": "v."}, {"word": "discovery", "zh": "發現", "lesson": "L2", "pos": "n."}, {"word": "research", "zh": "研究，調查", "lesson": "L2", "pos": "n. / v."}, {"word": "judgment", "zh": "判斷", "lesson": "L2", "pos": "n."}, {"word": "wealthy", "zh": "富裕的", "lesson": "L3", "pos": "adj."}, {"word": "valuable", "zh": "寶貴的", "lesson": "L3", "pos": "adj."}, {"word": "influential", "zh": "有影響力的", "lesson": "L3", "pos": "adj."}, {"word": "sparkling", "zh": "閃閃發光的", "lesson": "L3", "pos": "adj."}, {"word": "admire", "zh": "欣賞，敬佩", "lesson": "L3", "pos": "v."}, {"word": "praise", "zh": "稱讚", "lesson": "L3", "pos": "v. / n."}, {"word": "charming", "zh": "迷人的，有魅力的", "lesson": "L3", "pos": "adj."}, {"word": "dare", "zh": "敢於", "lesson": "L3", "pos": "v."}, {"word": "reliable", "zh": "可信賴的", "lesson": "L4", "pos": "adj."}, {"word": "aware", "zh": "意識到的，知道的", "lesson": "L4", "pos": "adj."}, {"word": "apologize", "zh": "道歉", "lesson": "L4", "pos": "v."}, {"word": "permission", "zh": "允許，許可", "lesson": "L4", "pos": "n."}, {"word": "behavior", "zh": "行為，舉止", "lesson": "L4", "pos": "n."}, {"word": "physical", "zh": "身體的", "lesson": "L4", "pos": "adj."}, {"word": "legal", "zh": "合法的", "lesson": "L4", "pos": "adj."}, {"word": "issue", "zh": "問題，議題", "lesson": "L4", "pos": "n."}, {"word": "nutrition", "zh": "營養", "lesson": "L5", "pos": "n."}, {"word": "flavor", "zh": "風味", "lesson": "L5", "pos": "n."}, {"word": "fond", "zh": "喜愛的", "lesson": "L5", "pos": "adj."}, {"word": "prove", "zh": "證明", "lesson": "L5", "pos": "v."}, {"word": "various", "zh": "各式各樣的", "lesson": "L5", "pos": "adj."}, {"word": "survey", "zh": "調查", "lesson": "L5", "pos": "n. / v."}, {"word": "cut down", "zh": "減少", "lesson": "L5", "pos": "phr. v."}, {"word": "over time", "zh": "逐漸", "lesson": "L5", "pos": "phr."}, {"word": "explore", "zh": "探索", "lesson": "L6", "pos": "v."}, {"word": "fantastic", "zh": "極好的", "lesson": "L6", "pos": "adj."}, {"word": "effort", "zh": "心力，努力", "lesson": "L6", "pos": "n."}, {"word": "fit", "zh": "健壯的，健康的", "lesson": "L6", "pos": "adj."}, {"word": "attractive", "zh": "吸引人的", "lesson": "L6", "pos": "adj."}, {"word": "advantage", "zh": "好處，優勢", "lesson": "L6", "pos": "n."}, {"word": "challenging", "zh": "具有挑戰性的", "lesson": "L6", "pos": "adj."}, {"word": "professional", "zh": "專業的", "lesson": "L6", "pos": "adj. / n."}], "classroom": {"cols": 26, "rows": 34, "grid": ["FLAVORSHRLSRHOENETNCUTDOWN", "REIHTIRINTELLIGENCEBIWATRL", "WEALTHYMTETHCANTEAOPASSION", "UNLDEBUHREALIZELSERASFTHLT", "TRFONDSVLMDEAPAEMAKESUREGN", "WECAGNADVANTAGEOEKUDAKFANL", "ISRPRETPYHACDNSDISCOVERYQT", "DSWOANCHAAWAREEHERIRIREIEH", "UEGLSRHFUGRTUTXDRNCESPRTLN", "NNAOETATOBMTNLPKPEFFORTAER", "ETIGSVLATBPRDSRTOAYHREDHGN", "SINIONLYOENAHDEPVGSOLPEOAI", "TAEZDBEARHDCIQSWEOPLTABANR", "PLAESQNETABTAISLRTRVLRCGCN", "BFIKUBGLIVTISDATTAECUAGNEC", "YUSDRAIUAIHVAITRICSOJTEDUN", "ONSEVDNATOIEURDEMSEHRIUCDA", "HLUTETGRDRLPRETLEIRKSOHHTS", "EIEGYLWCAHOSMSNPUVVIFNUAEU", "XPHYSICALRTPCEARYTESYCHROR", "PAAIPRPEAJLANAIEQVAHVEBMSV", "LIDLITRCHUIRYRHPMULIAOEITI", "OEMONEOGDDPKHCUAIPYAREVNIV", "ROINFRVETGILNHSREDATIALGBE", "EMRGLAEWNMWIANHENANDOTPIHD", "RDEKUTANHECNLGFDUTEYUEFITA", "LVAIEDRUMNUGSDITHEAUSUOFHR", "FAEONETTETDABONFANTASTICOE", "ILMATOERHCENEPATFIGUHRWIML", "SUKTIWRIELPROFESSIONALVPCI", "TAWDAHBTYRFTNHPHMDTSNEAVNA", "FBKALAEISMEAEAHEYROPTIONSB", "TLNHSLTOEPERMISSIONLANHAWL", "LEGALVMNHAFDERWEKTPRAISEIE"], "placed": [{"word": "intelligence", "dir": "H", "cells": [[1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [1, 15], [1, 16], [1, 17], [1, 18]], "zh": "智慧", "lesson": "L2"}, {"word": "professional", "dir": "H", "cells": [[29, 10], [29, 11], [29, 12], [29, 13], [29, 14], [29, 15], [29, 16], [29, 17], [29, 18], [29, 19], [29, 20], [29, 21]], "zh": "專業的", "lesson": "L6"}, {"word": "preparation", "dir": "V", "cells": [[8, 21], [9, 21], [10, 21], [11, 21], [12, 21], [13, 21], [14, 21], [15, 21], [16, 21], [17, 21], [18, 21]], "zh": "準備，預備", "lesson": "L1"}, {"word": "influential", "dir": "V", "cells": [[21, 4], [22, 4], [23, 4], [24, 4], [25, 4], [26, 4], [27, 4], [28, 4], [29, 4], [30, 4], [31, 4]], "zh": "有影響力的", "lesson": "L3"}, {"word": "challenging", "dir": "V", "cells": [[7, 6], [8, 6], [9, 6], [10, 6], [11, 6], [12, 6], [13, 6], [14, 6], [15, 6], [16, 6], [17, 6]], "zh": "具有挑戰性的", "lesson": "L6"}, {"word": "permission", "dir": "H", "cells": [[32, 9], [32, 10], [32, 11], [32, 12], [32, 13], [32, 14], [32, 15], [32, 16], [32, 17], [32, 18]], "zh": "允許，許可", "lesson": "L4"}, {"word": "attractive", "dir": "V", "cells": [[7, 11], [8, 11], [9, 11], [10, 11], [11, 11], [12, 11], [13, 11], [14, 11], [15, 11], [16, 11]], "zh": "吸引人的", "lesson": "L6"}, {"word": "essential", "dir": "V", "cells": [[5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1]], "zh": "必要的", "lesson": "L1"}, {"word": "discovery", "dir": "H", "cells": [[6, 15], [6, 16], [6, 17], [6, 18], [6, 19], [6, 20], [6, 21], [6, 22], [6, 23]], "zh": "發現", "lesson": "L2"}, {"word": "sparkling", "dir": "V", "cells": [[18, 11], [19, 11], [20, 11], [21, 11], [22, 11], [23, 11], [24, 11], [25, 11], [26, 11]], "zh": "閃閃發光的", "lesson": "L3"}, {"word": "apologize", "dir": "V", "cells": [[5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3], [12, 3], [13, 3]], "zh": "道歉", "lesson": "L4"}, {"word": "nutrition", "dir": "V", "cells": [[25, 7], [26, 7], [27, 7], [28, 7], [29, 7], [30, 7], [31, 7], [32, 7], [33, 7]], "zh": "營養", "lesson": "L5"}, {"word": "fantastic", "dir": "H", "cells": [[27, 15], [27, 16], [27, 17], [27, 18], [27, 19], [27, 20], [27, 21], [27, 22], [27, 23]], "zh": "極好的", "lesson": "L6"}, {"word": "advantage", "dir": "H", "cells": [[5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [5, 12], [5, 13], [5, 14]], "zh": "好處，優勢", "lesson": "L6"}, {"word": "prepared", "dir": "V", "cells": [[18, 15], [19, 15], [20, 15], [21, 15], [22, 15], [23, 15], [24, 15], [25, 15]], "zh": "準備好的", "lesson": "L1"}, {"word": "preserve", "dir": "V", "cells": [[12, 18], [13, 18], [14, 18], [15, 18], [16, 18], [17, 18], [18, 18], [19, 18]], "zh": "保存，維護", "lesson": "L1"}, {"word": "make sure", "dir": "H", "cells": [[4, 16], [4, 17], [4, 18], [4, 19], [4, 20], [4, 21], [4, 22], [4, 23]], "zh": "確定，確保", "lesson": "L1"}, {"word": "elegance", "dir": "V", "cells": [[7, 24], [8, 24], [9, 24], [10, 24], [11, 24], [12, 24], [13, 24], [14, 24]], "zh": "優雅", "lesson": "L2"}, {"word": "research", "dir": "V", "cells": [[16, 13], [17, 13], [18, 13], [19, 13], [20, 13], [21, 13], [22, 13], [23, 13]], "zh": "研究，調查", "lesson": "L2"}, {"word": "judgment", "dir": "V", "cells": [[20, 9], [21, 9], [22, 9], [23, 9], [24, 9], [25, 9], [26, 9], [27, 9]], "zh": "判斷", "lesson": "L2"}, {"word": "valuable", "dir": "V", "cells": [[26, 1], [27, 1], [28, 1], [29, 1], [30, 1], [31, 1], [32, 1], [33, 1]], "zh": "寶貴的", "lesson": "L3"}, {"word": "charming", "dir": "V", "cells": [[16, 23], [17, 23], [18, 23], [19, 23], [20, 23], [21, 23], [22, 23], [23, 23]], "zh": "迷人的，有魅力的", "lesson": "L3"}, {"word": "reliable", "dir": "V", "cells": [[26, 25], [27, 25], [28, 25], [29, 25], [30, 25], [31, 25], [32, 25], [33, 25]], "zh": "可信賴的", "lesson": "L4"}, {"word": "behavior", "dir": "V", "cells": [[10, 9], [11, 9], [12, 9], [13, 9], [14, 9], [15, 9], [16, 9], [17, 9]], "zh": "行為，舉止", "lesson": "L4"}, {"word": "physical", "dir": "H", "cells": [[19, 1], [19, 2], [19, 3], [19, 4], [19, 5], [19, 6], [19, 7], [19, 8]], "zh": "身體的", "lesson": "L4"}, {"word": "over time", "dir": "V", "cells": [[10, 16], [11, 16], [12, 16], [13, 16], [14, 16], [15, 16], [16, 16], [17, 16]], "zh": "逐漸", "lesson": "L5"}, {"word": "survive", "dir": "V", "cells": [[17, 25], [18, 25], [19, 25], [20, 25], [21, 25], [22, 25], [23, 25]], "zh": "生存，存活", "lesson": "L1"}, {"word": "passion", "dir": "H", "cells": [[2, 19], [2, 20], [2, 21], [2, 22], [2, 23], [2, 24], [2, 25]], "zh": "熱情", "lesson": "L2"}, {"word": "express", "dir": "V", "cells": [[7, 14], [8, 14], [9, 14], [10, 14], [11, 14], [12, 14], [13, 14]], "zh": "表達", "lesson": "L2"}, {"word": "realize", "dir": "H", "cells": [[3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], "zh": "理解，意識到", "lesson": "L2"}, {"word": "wealthy", "dir": "H", "cells": [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6]], "zh": "富裕的", "lesson": "L3"}, {"word": "various", "dir": "V", "cells": [[20, 20], [21, 20], [22, 20], [23, 20], [24, 20], [25, 20], [26, 20]], "zh": "各式各樣的", "lesson": "L5"}, {"word": "cut down", "dir": "H", "cells": [[0, 19], [0, 20], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25]], "zh": "減少", "lesson": "L5"}, {"word": "explore", "dir": "V", "cells": [[18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0]], "zh": "探索", "lesson": "L6"}, {"word": "option", "dir": "H", "cells": [[31, 18], [31, 19], [31, 20], [31, 21], [31, 22], [31, 23]], "zh": "選擇", "lesson": "L1"}, {"word": "update", "dir": "V", "cells": [[21, 17], [22, 17], [23, 17], [24, 17], [25, 17], [26, 17]], "zh": "更新", "lesson": "L1"}, {"word": "admire", "dir": "V", "cells": [[20, 2], [21, 2], [22, 2], [23, 2], [24, 2], [25, 2]], "zh": "欣賞，敬佩", "lesson": "L3"}, {"word": "praise", "dir": "H", "cells": [[33, 18], [33, 19], [33, 20], [33, 21], [33, 22], [33, 23]], "zh": "稱讚", "lesson": "L3"}, {"word": "flavor", "dir": "H", "cells": [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5]], "zh": "風味", "lesson": "L5"}, {"word": "survey", "dir": "V", "cells": [[13, 4], [14, 4], [15, 4], [16, 4], [17, 4], [18, 4]], "zh": "調查", "lesson": "L5"}, {"word": "effort", "dir": "H", "cells": [[9, 17], [9, 18], [9, 19], [9, 20], [9, 21], [9, 22]], "zh": "心力，努力", "lesson": "L6"}, {"word": "aware", "dir": "H", "cells": [[7, 9], [7, 10], [7, 11], [7, 12], [7, 13]], "zh": "意識到的，知道的", "lesson": "L4"}, {"word": "legal", "dir": "H", "cells": [[33, 0], [33, 1], [33, 2], [33, 3], [33, 4]], "zh": "合法的", "lesson": "L4"}, {"word": "issue", "dir": "V", "cells": [[14, 2], [15, 2], [16, 2], [17, 2], [18, 2]], "zh": "問題，議題", "lesson": "L4"}, {"word": "prove", "dir": "V", "cells": [[20, 6], [21, 6], [22, 6], [23, 6], [24, 6]], "zh": "證明", "lesson": "L5"}, {"word": "dare", "dir": "V", "cells": [[24, 25], [25, 25], [26, 25], [27, 25]], "zh": "敢於", "lesson": "L3"}, {"word": "fond", "dir": "H", "cells": [[4, 2], [4, 3], [4, 4], [4, 5]], "zh": "喜愛的", "lesson": "L5"}, {"word": "fit", "dir": "H", "cells": [[25, 22], [25, 23], [25, 24]], "zh": "健壯的，健康的", "lesson": "L6"}]}, "words72": [{"word": "prepared", "zh": "準備好的", "lesson": "L1", "pos": "adj."}, {"word": "preparation", "zh": "準備，預備", "lesson": "L1", "pos": "n."}, {"word": "survive", "zh": "生存，存活", "lesson": "L1", "pos": "v."}, {"word": "essential", "zh": "必要的", "lesson": "L1", "pos": "adj."}, {"word": "preserve", "zh": "保存，維護", "lesson": "L1", "pos": "v."}, {"word": "option", "zh": "選擇", "lesson": "L1", "pos": "n."}, {"word": "update", "zh": "更新", "lesson": "L1", "pos": "v."}, {"word": "make sure", "zh": "確定，確保", "lesson": "L1", "pos": "phr."}, {"word": "disaster", "zh": "災難", "lesson": "L1", "pos": "n."}, {"word": "emergency", "zh": "緊急情況", "lesson": "L1", "pos": "n."}, {"word": "warning", "zh": "警告", "lesson": "L1", "pos": "n."}, {"word": "react", "zh": "反應", "lesson": "L1", "pos": "v."}, {"word": "passion", "zh": "熱情", "lesson": "L2", "pos": "n."}, {"word": "elegance", "zh": "優雅", "lesson": "L2", "pos": "n."}, {"word": "intelligence", "zh": "智慧", "lesson": "L2", "pos": "n."}, {"word": "express", "zh": "表達", "lesson": "L2", "pos": "v."}, {"word": "realize", "zh": "理解，意識到", "lesson": "L2", "pos": "v."}, {"word": "discovery", "zh": "發現", "lesson": "L2", "pos": "n."}, {"word": "research", "zh": "研究，調查", "lesson": "L2", "pos": "n. / v."}, {"word": "judgment", "zh": "判斷", "lesson": "L2", "pos": "n."}, {"word": "prefer", "zh": "較喜歡，寧可", "lesson": "L2", "pos": "v."}, {"word": "specific", "zh": "特定的，明確的", "lesson": "L2", "pos": "adj."}, {"word": "major", "zh": "主要的，重大的", "lesson": "L2", "pos": "adj."}, {"word": "discuss", "zh": "討論", "lesson": "L2", "pos": "v."}, {"word": "wealthy", "zh": "富裕的", "lesson": "L3", "pos": "adj."}, {"word": "valuable", "zh": "寶貴的", "lesson": "L3", "pos": "adj."}, {"word": "influential", "zh": "有影響力的", "lesson": "L3", "pos": "adj."}, {"word": "sparkling", "zh": "閃閃發光的", "lesson": "L3", "pos": "adj."}, {"word": "admire", "zh": "欣賞，敬佩", "lesson": "L3", "pos": "v."}, {"word": "praise", "zh": "稱讚", "lesson": "L3", "pos": "v. / n."}, {"word": "charming", "zh": "迷人的，有魅力的", "lesson": "L3", "pos": "adj."}, {"word": "dare", "zh": "敢於", "lesson": "L3", "pos": "v."}, {"word": "wonder", "zh": "想知道，納悶", "lesson": "L3", "pos": "v."}, {"word": "suggestion", "zh": "建議", "lesson": "L3", "pos": "n."}, {"word": "debt", "zh": "負債", "lesson": "L3", "pos": "n."}, {"word": "poverty", "zh": "貧困，貧窮", "lesson": "L3", "pos": "n."}, {"word": "reliable", "zh": "可信賴的", "lesson": "L4", "pos": "adj."}, {"word": "aware", "zh": "意識到的，知道的", "lesson": "L4", "pos": "adj."}, {"word": "apologize", "zh": "道歉", "lesson": "L4", "pos": "v."}, {"word": "permission", "zh": "允許，許可", "lesson": "L4", "pos": "n."}, {"word": "behavior", "zh": "行為，舉止", "lesson": "L4", "pos": "n."}, {"word": "physical", "zh": "身體的", "lesson": "L4", "pos": "adj."}, {"word": "legal", "zh": "合法的", "lesson": "L4", "pos": "adj."}, {"word": "issue", "zh": "問題，議題", "lesson": "L4", "pos": "n."}, {"word": "guilty", "zh": "有罪的；內疚的", "lesson": "L4", "pos": "adj."}, {"word": "insult", "zh": "侮辱，辱罵", "lesson": "L4", "pos": "v. / n."}, {"word": "refuse", "zh": "拒絕", "lesson": "L4", "pos": "v."}, {"word": "gender", "zh": "性別", "lesson": "L4", "pos": "n."}, {"word": "nutrition", "zh": "營養", "lesson": "L5", "pos": "n."}, {"word": "flavor", "zh": "風味", "lesson": "L5", "pos": "n."}, {"word": "fond", "zh": "喜愛的", "lesson": "L5", "pos": "adj."}, {"word": "prove", "zh": "證明", "lesson": "L5", "pos": "v."}, {"word": "various", "zh": "各式各樣的", "lesson": "L5", "pos": "adj."}, {"word": "survey", "zh": "調查", "lesson": "L5", "pos": "n. / v."}, {"word": "cut down", "zh": "減少", "lesson": "L5", "pos": "phr. v."}, {"word": "over time", "zh": "逐漸", "lesson": "L5", "pos": "phr."}, {"word": "consume", "zh": "攝取；消耗", "lesson": "L5", "pos": "v."}, {"word": "contain", "zh": "包含", "lesson": "L5", "pos": "v."}, {"word": "disease", "zh": "疾病", "lesson": "L5", "pos": "n."}, {"word": "anxious", "zh": "焦慮的", "lesson": "L5", "pos": "adj."}, {"word": "explore", "zh": "探索", "lesson": "L6", "pos": "v."}, {"word": "fantastic", "zh": "極好的", "lesson": "L6", "pos": "adj."}, {"word": "effort", "zh": "心力，努力", "lesson": "L6", "pos": "n."}, {"word": "fit", "zh": "健壯的，健康的", "lesson": "L6", "pos": "adj."}, {"word": "attractive", "zh": "吸引人的", "lesson": "L6", "pos": "adj."}, {"word": "advantage", "zh": "好處，優勢", "lesson": "L6", "pos": "n."}, {"word": "challenging", "zh": "具有挑戰性的", "lesson": "L6", "pos": "adj."}, {"word": "professional", "zh": "專業的", "lesson": "L6", "pos": "adj. / n."}, {"word": "deadline", "zh": "截止日期", "lesson": "L6", "pos": "n."}, {"word": "requirement", "zh": "必要條件，要求", "lesson": "L6", "pos": "n."}, {"word": "consider", "zh": "考慮", "lesson": "L6", "pos": "v."}, {"word": "opinion", "zh": "意見，看法", "lesson": "L6", "pos": "n."}], "grid72": ["EAIOWONDERIEDOSTKFKVALUABLEGAL", "RQTCEZAEHMESSENTIALDNAEUIHIJCT", "EASHPROVEPWUIJBREHIYTLWINTNUOG", "ADHAMLISPECIFICTNEBWARNINGEDIT", "LOSLVUNPIAETLKDPRCEKEHEGTNIGMF", "INHLSBADMIRENPHYSICALOCELEHMEA", "ZEFENPIETCATGMUAESUITREFUSEEDN", "EUHNIRTBEPERMISSIONAEPSOYZVNET", "SRNGYEQTALAHYUHANWYCONSUMECTDA", "AAEIOPDVINSFBNISSUENAYNIAOBOSS", "YDMNIAESPARKLINGEDBEHAVIORNSCT", "EVOGERDPOPMGOMIFITIOUCKEFFORTI", "PAIGLEUPDATEFUTOTUHELEINVYEPIC", "ONLERDTENOZHXRESEARCHARMINGEUA", "WTDNLUANXIOUSCHRAITIOLYNEREACT", "HAFDTILRPNULDEISUGGESTIONGNRVD", "LGREUOVERTIMECENRNPSURSEIOIESG", "EETRHFEAHSOLTHBRTOCIOUWSURVIVE", "UCEXPLOREARCESAPOLOGIZECTORGEV", "NMSNEIALTGENXRURMUTLNGPDISEASE", "DISCUSSTSUQUPAPWAILHBTITUERTEI", "HEHINOZHUEUSRTRNJFPROFESSIONAL", "EWEALTHYRSIAEAEVOSOLEMUEIAHADE", "TLOETDONVERESNSERECUTDOWNSMPAS", "OPTIONUDEAETSCETESEHRENEIEYRED", "DNLCIEIWYLMSNHRSLTRNISDIPTMETE", "NUEDNTEPOREVFNVIIGDVNGETREIPBA", "DGMHFEAONONROSENAPIHTELCAMEARD", "VIEALMTVDTTBNTDRBSSAENEAITGROL", "ATRNUDYENCYNDUETLCCNLRGRSIOATI", "RLGSETWRAOPUSDNFESOILEAHEDETEN", "ISENNCSTFNUTHPWCWDVTIDNRAICINE", "OINUTIAYHSHRAAMOSBELGUCYNSMOBU", "UVCIIEWQLIVIDSENTAREETEDRAUNPO", "SEYTASAEFDATLSFTCIYANSDATSPFEP", "IRARLFRHKEDIEITAEFHMCETROTHLOI", "TCPREFERORTOSOEIHLATEAEESELAGN", "LTDNUEAOTEINHNHNRINSULTNLREVWI", "UMAKESUREHSCNUTANDYIADRKEAIOUO", "ASTUAIOSWGUILTYNATTRACTIVESRHN"], "placed72": [{"word": "intelligence", "dir": "V", "cells": [[25, 20], [26, 20], [27, 20], [28, 20], [29, 20], [30, 20], [31, 20], [32, 20], [33, 20], [34, 20], [35, 20], [36, 20]], "zh": "智慧", "lesson": "L2"}, {"word": "professional", "dir": "H", "cells": [[21, 18], [21, 19], [21, 20], [21, 21], [21, 22], [21, 23], [21, 24], [21, 25], [21, 26], [21, 27], [21, 28], [21, 29]], "zh": "專業的", "lesson": "L6"}, {"word": "preparation", "dir": "V", "cells": [[23, 27], [24, 27], [25, 27], [26, 27], [27, 27], [28, 27], [29, 27], [30, 27], [31, 27], [32, 27], [33, 27]], "zh": "準備，預備", "lesson": "L1"}, {"word": "influential", "dir": "V", "cells": [[25, 4], [26, 4], [27, 4], [28, 4], [29, 4], [30, 4], [31, 4], [32, 4], [33, 4], [34, 4], [35, 4]], "zh": "有影響力的", "lesson": "L3"}, {"word": "challenging", "dir": "V", "cells": [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3], [10, 3], [11, 3]], "zh": "具有挑戰性的", "lesson": "L6"}, {"word": "requirement", "dir": "V", "cells": [[18, 10], [19, 10], [20, 10], [21, 10], [22, 10], [23, 10], [24, 10], [25, 10], [26, 10], [27, 10], [28, 10]], "zh": "必要條件，要求", "lesson": "L6"}, {"word": "suggestion", "dir": "H", "cells": [[15, 15], [15, 16], [15, 17], [15, 18], [15, 19], [15, 20], [15, 21], [15, 22], [15, 23], [15, 24]], "zh": "建議", "lesson": "L3"}, {"word": "permission", "dir": "H", "cells": [[7, 9], [7, 10], [7, 11], [7, 12], [7, 13], [7, 14], [7, 15], [7, 16], [7, 17], [7, 18]], "zh": "允許，許可", "lesson": "L4"}, {"word": "attractive", "dir": "H", "cells": [[39, 16], [39, 17], [39, 18], [39, 19], [39, 20], [39, 21], [39, 22], [39, 23], [39, 24], [39, 25]], "zh": "吸引人的", "lesson": "L6"}, {"word": "essential", "dir": "H", "cells": [[1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [1, 15], [1, 16], [1, 17], [1, 18]], "zh": "必要的", "lesson": "L1"}, {"word": "emergency", "dir": "V", "cells": [[26, 2], [27, 2], [28, 2], [29, 2], [30, 2], [31, 2], [32, 2], [33, 2], [34, 2]], "zh": "緊急情況", "lesson": "L1"}, {"word": "discovery", "dir": "V", "cells": [[26, 18], [27, 18], [28, 18], [29, 18], [30, 18], [31, 18], [32, 18], [33, 18], [34, 18]], "zh": "發現", "lesson": "L2"}, {"word": "sparkling", "dir": "H", "cells": [[10, 7], [10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [10, 13], [10, 14], [10, 15]], "zh": "閃閃發光的", "lesson": "L3"}, {"word": "apologize", "dir": "H", "cells": [[18, 14], [18, 15], [18, 16], [18, 17], [18, 18], [18, 19], [18, 20], [18, 21], [18, 22]], "zh": "道歉", "lesson": "L4"}, {"word": "nutrition", "dir": "V", "cells": [[29, 11], [30, 11], [31, 11], [32, 11], [33, 11], [34, 11], [35, 11], [36, 11], [37, 11]], "zh": "營養", "lesson": "L5"}, {"word": "fantastic", "dir": "V", "cells": [[4, 29], [5, 29], [6, 29], [7, 29], [8, 29], [9, 29], [10, 29], [11, 29], [12, 29]], "zh": "極好的", "lesson": "L6"}, {"word": "advantage", "dir": "V", "cells": [[9, 1], [10, 1], [11, 1], [12, 1], [13, 1], [14, 1], [15, 1], [16, 1], [17, 1]], "zh": "好處，優勢", "lesson": "L6"}, {"word": "prepared", "dir": "V", "cells": [[6, 5], [7, 5], [8, 5], [9, 5], [10, 5], [11, 5], [12, 5], [13, 5]], "zh": "準備好的", "lesson": "L1"}, {"word": "preserve", "dir": "V", "cells": [[20, 14], [21, 14], [22, 14], [23, 14], [24, 14], [25, 14], [26, 14], [27, 14]], "zh": "保存，維護", "lesson": "L1"}, {"word": "make sure", "dir": "H", "cells": [[38, 1], [38, 2], [38, 3], [38, 4], [38, 5], [38, 6], [38, 7], [38, 8]], "zh": "確定，確保", "lesson": "L1"}, {"word": "disaster", "dir": "V", "cells": [[30, 25], [31, 25], [32, 25], [33, 25], [34, 25], [35, 25], [36, 25], [37, 25]], "zh": "災難", "lesson": "L1"}, {"word": "elegance", "dir": "V", "cells": [[26, 22], [27, 22], [28, 22], [29, 22], [30, 22], [31, 22], [32, 22], [33, 22]], "zh": "優雅", "lesson": "L2"}, {"word": "research", "dir": "H", "cells": [[13, 13], [13, 14], [13, 15], [13, 16], [13, 17], [13, 18], [13, 19], [13, 20]], "zh": "研究，調查", "lesson": "L2"}, {"word": "judgment", "dir": "V", "cells": [[1, 27], [2, 27], [3, 27], [4, 27], [5, 27], [6, 27], [7, 27], [8, 27]], "zh": "判斷", "lesson": "L2"}, {"word": "specific", "dir": "H", "cells": [[3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], "zh": "特定的，明確的", "lesson": "L2"}, {"word": "valuable", "dir": "H", "cells": [[0, 19], [0, 20], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25], [0, 26]], "zh": "寶貴的", "lesson": "L3"}, {"word": "charming", "dir": "H", "cells": [[13, 19], [13, 20], [13, 21], [13, 22], [13, 23], [13, 24], [13, 25], [13, 26]], "zh": "迷人的，有魅力的", "lesson": "L3"}, {"word": "reliable", "dir": "V", "cells": [[23, 16], [24, 16], [25, 16], [26, 16], [27, 16], [28, 16], [29, 16], [30, 16]], "zh": "可信賴的", "lesson": "L4"}, {"word": "behavior", "dir": "H", "cells": [[10, 18], [10, 19], [10, 20], [10, 21], [10, 22], [10, 23], [10, 24], [10, 25]], "zh": "行為，舉止", "lesson": "L4"}, {"word": "physical", "dir": "H", "cells": [[5, 13], [5, 14], [5, 15], [5, 16], [5, 17], [5, 18], [5, 19], [5, 20]], "zh": "身體的", "lesson": "L4"}, {"word": "over time", "dir": "H", "cells": [[16, 5], [16, 6], [16, 7], [16, 8], [16, 9], [16, 10], [16, 11], [16, 12]], "zh": "逐漸", "lesson": "L5"}, {"word": "deadline", "dir": "V", "cells": [[24, 29], [25, 29], [26, 29], [27, 29], [28, 29], [29, 29], [30, 29], [31, 29]], "zh": "截止日期", "lesson": "L6"}, {"word": "consider", "dir": "V", "cells": [[29, 9], [30, 9], [31, 9], [32, 9], [33, 9], [34, 9], [35, 9], [36, 9]], "zh": "考慮", "lesson": "L6"}, {"word": "survive", "dir": "H", "cells": [[17, 23], [17, 24], [17, 25], [17, 26], [17, 27], [17, 28], [17, 29]], "zh": "生存，存活", "lesson": "L1"}, {"word": "warning", "dir": "H", "cells": [[3, 19], [3, 20], [3, 21], [3, 22], [3, 23], [3, 24], [3, 25]], "zh": "警告", "lesson": "L1"}, {"word": "passion", "dir": "V", "cells": [[31, 13], [32, 13], [33, 13], [34, 13], [35, 13], [36, 13], [37, 13]], "zh": "熱情", "lesson": "L2"}, {"word": "express", "dir": "V", "cells": [[18, 12], [19, 12], [20, 12], [21, 12], [22, 12], [23, 12], [24, 12]], "zh": "表達", "lesson": "L2"}, {"word": "realize", "dir": "V", "cells": [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0]], "zh": "理解，意識到", "lesson": "L2"}, {"word": "discuss", "dir": "H", "cells": [[20, 0], [20, 1], [20, 2], [20, 3], [20, 4], [20, 5], [20, 6]], "zh": "討論", "lesson": "L2"}, {"word": "wealthy", "dir": "H", "cells": [[22, 1], [22, 2], [22, 3], [22, 4], [22, 5], [22, 6], [22, 7]], "zh": "富裕的", "lesson": "L3"}, {"word": "poverty", "dir": "V", "cells": [[26, 7], [27, 7], [28, 7], [29, 7], [30, 7], [31, 7], [32, 7]], "zh": "貧困，貧窮", "lesson": "L3"}, {"word": "various", "dir": "V", "cells": [[28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0]], "zh": "各式各樣的", "lesson": "L5"}, {"word": "cut down", "dir": "H", "cells": [[23, 18], [23, 19], [23, 20], [23, 21], [23, 22], [23, 23], [23, 24]], "zh": "減少", "lesson": "L5"}, {"word": "consume", "dir": "H", "cells": [[8, 19], [8, 20], [8, 21], [8, 22], [8, 23], [8, 24], [8, 25]], "zh": "攝取；消耗", "lesson": "L5"}, {"word": "contain", "dir": "V", "cells": [[31, 15], [32, 15], [33, 15], [34, 15], [35, 15], [36, 15], [37, 15]], "zh": "包含", "lesson": "L5"}, {"word": "disease", "dir": "H", "cells": [[19, 23], [19, 24], [19, 25], [19, 26], [19, 27], [19, 28], [19, 29]], "zh": "疾病", "lesson": "L5"}, {"word": "anxious", "dir": "H", "cells": [[14, 6], [14, 7], [14, 8], [14, 9], [14, 10], [14, 11], [14, 12]], "zh": "焦慮的", "lesson": "L5"}, {"word": "explore", "dir": "H", "cells": [[18, 2], [18, 3], [18, 4], [18, 5], [18, 6], [18, 7], [18, 8]], "zh": "探索", "lesson": "L6"}, {"word": "opinion", "dir": "V", "cells": [[33, 29], [34, 29], [35, 29], [36, 29], [37, 29], [38, 29], [39, 29]], "zh": "意見，看法", "lesson": "L6"}, {"word": "option", "dir": "H", "cells": [[24, 0], [24, 1], [24, 2], [24, 3], [24, 4], [24, 5]], "zh": "選擇", "lesson": "L1"}, {"word": "update", "dir": "H", "cells": [[12, 6], [12, 7], [12, 8], [12, 9], [12, 10], [12, 11]], "zh": "更新", "lesson": "L1"}, {"word": "prefer", "dir": "H", "cells": [[36, 2], [36, 3], [36, 4], [36, 5], [36, 6], [36, 7]], "zh": "較喜歡，寧可", "lesson": "L2"}, {"word": "admire", "dir": "H", "cells": [[5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11]], "zh": "欣賞，敬佩", "lesson": "L3"}, {"word": "praise", "dir": "V", "cells": [[25, 24], [26, 24], [27, 24], [28, 24], [29, 24], [30, 24]], "zh": "稱讚", "lesson": "L3"}, {"word": "wonder", "dir": "H", "cells": [[0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9]], "zh": "想知道，納悶", "lesson": "L3"}, {"word": "guilty", "dir": "H", "cells": [[39, 9], [39, 10], [39, 11], [39, 12], [39, 13], [39, 14]], "zh": "有罪的；內疚的", "lesson": "L4"}, {"word": "insult", "dir": "H", "cells": [[37, 17], [37, 18], [37, 19], [37, 20], [37, 21], [37, 22]], "zh": "侮辱，辱罵", "lesson": "L4"}, {"word": "refuse", "dir": "H", "cells": [[6, 21], [6, 22], [6, 23], [6, 24], [6, 25], [6, 26]], "zh": "拒絕", "lesson": "L4"}, {"word": "gender", "dir": "V", "cells": [[12, 3], [13, 3], [14, 3], [15, 3], [16, 3], [17, 3]], "zh": "性別", "lesson": "L4"}, {"word": "flavor", "dir": "V", "cells": [[34, 27], [35, 27], [36, 27], [37, 27], [38, 27], [39, 27]], "zh": "風味", "lesson": "L5"}, {"word": "survey", "dir": "V", "cells": [[20, 8], [21, 8], [22, 8], [23, 8], [24, 8], [25, 8]], "zh": "調查", "lesson": "L5"}, {"word": "effort", "dir": "H", "cells": [[11, 23], [11, 24], [11, 25], [11, 26], [11, 27], [11, 28]], "zh": "心力，努力", "lesson": "L6"}, {"word": "react", "dir": "H", "cells": [[14, 25], [14, 26], [14, 27], [14, 28], [14, 29]], "zh": "反應", "lesson": "L1"}, {"word": "major", "dir": "V", "cells": [[19, 16], [20, 16], [21, 16], [22, 16], [23, 16]], "zh": "主要的，重大的", "lesson": "L2"}, {"word": "aware", "dir": "V", "cells": [[32, 6], [33, 6], [34, 6], [35, 6], [36, 6]], "zh": "意識到的，知道的", "lesson": "L4"}, {"word": "legal", "dir": "H", "cells": [[0, 25], [0, 26], [0, 27], [0, 28], [0, 29]], "zh": "合法的", "lesson": "L4"}, {"word": "issue", "dir": "H", "cells": [[9, 14], [9, 15], [9, 16], [9, 17], [9, 18]], "zh": "問題，議題", "lesson": "L4"}, {"word": "prove", "dir": "H", "cells": [[2, 4], [2, 5], [2, 6], [2, 7], [2, 8]], "zh": "證明", "lesson": "L5"}, {"word": "dare", "dir": "V", "cells": [[33, 23], [34, 23], [35, 23], [36, 23]], "zh": "敢於", "lesson": "L3"}, {"word": "debt", "dir": "V", "cells": [[5, 7], [6, 7], [7, 7], [8, 7]], "zh": "負債", "lesson": "L3"}, {"word": "fond", "dir": "V", "cells": [[26, 12], [27, 12], [28, 12], [29, 12]], "zh": "喜愛的", "lesson": "L5"}, {"word": "fit", "dir": "H", "cells": [[11, 15], [11, 16], [11, 17]], "zh": "健壯的，健康的", "lesson": "L6"}], "cols72": 30, "rows72": 40};
+var WORDS = DATA.selected;               // {word, zh, lesson, pos}
+var COLS = DATA.classroom.cols, ROWS = DATA.classroom.rows;
+var currentSet = 48;
+var grid = [], placed = {};              // stripped -> {word,zh,lesson,cells}
+var found = {}, keywords = [], hintCount = 0, lastWord = null;
+var pending = null, dragStart = null, dragCur = null, dragging = false;
+var finished = false;
+var mode = "keywords";
+var guided = {order:[], idx:0, done:{}, phase:"find", hintLevel:0};
+
+function strip(w){ return w.replace(/[^A-Za-z]/g,"").toUpperCase(); }
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- puzzle setup (fixed print version, or shuffled) ---------- */
+function setPuzzle(g, placedList, cols, rows){
+  if(cols){ COLS = cols; ROWS = rows; }
+  grid = g; placed = {};
+  placedList.forEach(function(p){ placed[strip(p.word)] = p; });
+  found = {}; keywords = []; hintCount = 0; lastWord = null;
+  pending = null; dragStart = null; dragCur = null; finished = false;
+  guided = {order:[], idx:0, done:{}, phase:"find", hintLevel:0};
+  mode = "keywords";
+  $("modeKwBtn").classList.add("on"); $("modeKwBtn").classList.remove("ghost");
+  $("modeGuideBtn").classList.remove("on"); $("modeGuideBtn").classList.add("ghost");
+  $("guidePanel").hidden = true;
+  $("keyCard").hidden = true;
+  $("speakBtn").disabled = true;
+  $("toast").innerHTML = "👀 Look at the grid… 你最先看到哪個字？";
+  renderGrid(); updateBar();
+}
+function renderGrid(){
+  var el = $("grid");
+  el.style.gridTemplateColumns = "repeat(" + COLS + ", 1fr)";
+  el.innerHTML = "";
+  var size = Math.min(34, Math.max(19, Math.floor((Math.min(window.innerWidth,980)-44)/COLS)));
+  for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
+    var d = document.createElement("div");
+    d.className = "cell"; d.textContent = grid[r][c];
+    d.dataset.r = r; d.dataset.c = c;
+    d.style.height = size + "px"; d.style.fontSize = Math.round(size*0.62) + "px";
+    el.appendChild(d);
+  }
+}
+function cellEl(r,c){ return $("grid").children[r*COLS+c]; }
+
+function updateBar(){
+  if(mode === "guided"){
+    var n = Object.keys(guided.done).length;
+    $("count").textContent = "Guided 練習進度：" + n + " / " + WORDS.length;
+    $("prog").style.width = (n/WORDS.length*100) + "%";
+  } else {
+    $("count").textContent = "Keywords 關鍵字：" + keywords.length + " / 3";
+    $("prog").style.width = (keywords.length/3*100) + "%";
+  }
+  $("hints").textContent = "Hints 提示：" + hintCount;
+}
+function recolor(){
+  document.querySelectorAll(".cell").forEach(function(e){
+    e.classList.remove("keyword"); e.classList.remove("found");
+  });
+  if(mode === "keywords"){
+    keywords.forEach(function(w){
+      placed[strip(w.word)].cells.forEach(function(cell){
+        cellEl(cell[0],cell[1]).classList.add("keyword");
+      });
+    });
+  } else {
+    Object.keys(guided.done).forEach(function(k){
+      placed[k].cells.forEach(function(cell){
+        cellEl(cell[0],cell[1]).classList.add("found");
+      });
+    });
+    if(guided.phase === "copy" && guideTarget()){
+      placed[strip(guideTarget().word)].cells.forEach(function(cell){
+        cellEl(cell[0],cell[1]).classList.add("found");
+      });
+    }
+  }
+}
+
+/* ---------- selection ---------- */
+function lineCells(a,b){
+  if(!a || !b) return [];
+  var dr = b.r-a.r, dc = b.c-a.c, cells = [], i;
+  if(Math.abs(dc) >= Math.abs(dr)){
+    var step = dc >= 0 ? 1 : -1;
+    for(i=0;i<=Math.abs(dc);i++) cells.push({r:a.r, c:a.c+i*step});
+  } else {
+    var st = dr >= 0 ? 1 : -1;
+    for(i=0;i<=Math.abs(dr);i++) cells.push({r:a.r+i*st, c:a.c});
+  }
+  return cells;
+}
+function paintSelection(cells){
+  document.querySelectorAll(".cell.sel").forEach(function(e){ e.classList.remove("sel"); });
+  cells.forEach(function(p){ cellEl(p.r,p.c).classList.add("sel"); });
+}
+function clearPending(){
+  pending = null;
+  document.querySelectorAll(".cell.pending").forEach(function(e){ e.classList.remove("pending"); });
+}
+function posOf(e){
+  var t = document.elementFromPoint(e.clientX, e.clientY);
+  if(t && t.classList && t.classList.contains("cell"))
+    return {r:+t.dataset.r, c:+t.dataset.c};
+  return null;
+}
+var gridEl = $("grid");
+gridEl.addEventListener("pointerdown", function(e){
+  var p = posOf(e); if(!p) return;
+  e.preventDefault();
+  dragStart = p; dragCur = p; dragging = true;
+  paintSelection(lineCells(p,p));
+});
+gridEl.addEventListener("pointermove", function(e){
+  if(!dragging) return;
+  var p = posOf(e); if(!p) return;
+  dragCur = p;
+  paintSelection(lineCells(dragStart, p));
+});
+gridEl.addEventListener("pointerup", function(e){
+  if(!dragging) return;
+  dragging = false;
+  var end = posOf(e) || dragCur;
+  paintSelection([]);
+  if(end.r === dragStart.r && end.c === dragStart.c){
+    // single tap: set / complete a tap-tap selection
+    if(pending && (pending.r !== end.r || pending.c !== end.c)){
+      var cells = lineCells(pending, end); clearPending(); evaluate(cells);
+    } else if(pending){ clearPending(); }
+    else { pending = end; cellEl(end.r,end.c).classList.add("pending"); }
+  } else {
+    clearPending();
+    evaluate(lineCells(dragStart, end));
+  }
+  dragStart = null; dragCur = null;
+});
+gridEl.addEventListener("pointercancel", function(){ dragging=false; paintSelection([]); });
+
+function evaluate(cells){
+  if(mode === "guided"){ evaluateGuided(cells); return; }
+  if(finished){ toast("✨ Your 3 keywords are set! Write your sentence below, or shuffle for a new puzzle. 三個關鍵字已定案，寫下你的句子，或換一張重玩。"); return; }
+  if(cells.length < 3){ toast("Too short — words have at least 3 letters. 太短了，單字至少 3 個字母。"); return; }
+  var s = cells.map(function(p){ return grid[p.r][p.c]; }).join("");
+  var rev = s.split("").reverse().join("");
+  var key = placed[s] ? s : (placed[rev] ? rev : null);
+  if(!key){
+    gridEl.classList.remove("shake"); void gridEl.offsetWidth; gridEl.classList.add("shake");
+    toast("Not a word here — try again! 這裡沒有單字，再試試看。");
+    return;
+  }
+  if(found[key]){ toast("Already found: <b>" + placed[key].word + "</b> 這個已經找到了。"); return; }
+  found[key] = true; lastWord = placed[key];
+  keywords.push(placed[key]);
+  placed[key].cells.forEach(function(cell){
+    cellEl(cell[0],cell[1]).classList.add("keyword");
+  });
+  $("speakBtn").disabled = false;
+  toast("⭐ Keyword " + keywords.length + " / 3： <b>" + placed[key].word +
+        "</b> <span class='zh'>" + placed[key].zh + "（B3" + placed[key].lesson + "）</span>");
+  updateBar();
+  if(keywords.length === 3) showKeywords();
+}
+function toast(html){ $("toast").innerHTML = html; }
+
+/* ---------- guided listening practice ---------- */
+function guideTarget(){ return guided.order[guided.idx] || null; }
+function startGuided(){
+  guided.order = WORDS.slice();
+  for(var i=guided.order.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1)), t=guided.order[i];
+    guided.order[i]=guided.order[j]; guided.order[j]=t;
+  }
+  guided.idx=0; guided.done={}; guided.phase="find"; guided.hintLevel=0;
+  renderGuide(); updateBar();
+}
+function renderGuide(){
+  var w = guideTarget();
+  if(!w){
+    $("guideClue").textContent = "🏆 All done! 全部完成了！";
+    $("guideBlanks").textContent = "";
+    $("guideCopy").hidden = true;
+    return;
+  }
+  $("guideClue").innerHTML = "B3" + w.lesson + " · " + w.pos + " · " + w.zh;
+  var s = strip(w.word), out = [];
+  for(var i=0;i<s.length;i++){
+    if(guided.phase==="copy") out.push(s[i]);
+    else if(i===0 && guided.hintLevel>=2) out.push(s[0]);
+    else if(i===s.length-1 && guided.hintLevel>=3) out.push(s[i]);
+    else out.push("_");
+  }
+  $("guideBlanks").textContent = out.join(" ");
+  $("guideCopy").hidden = guided.phase !== "copy";
+  if(guided.phase==="copy"){
+    $("guideCopyInput").value = "";
+    setTimeout(function(){ $("guideCopyInput").focus(); }, 60);
+  }
+}
+function nextGuide(autoplay){
+  guided.idx++; guided.phase="find"; guided.hintLevel=0;
+  renderGuide(); recolor(); updateBar();
+  var w = guideTarget();
+  if(!w){
+    toast("🏆 Guided practice complete — all " + WORDS.length + " words! 聽音找字全部完成！");
+    confetti(); return;
+  }
+  toast("🎧 Listen and find the word. 聽發音，找出這個單字。");
+  if(autoplay) speak(w.word);
+}
+function evaluateGuided(cells){
+  var w = guideTarget();
+  if(!w) return;
+  if(guided.phase === "copy"){
+    toast("✍️ Copy it down first. 先把單字抄寫下來。"); return;
+  }
+  if(cells.length < 3){ toast("Too short — words have at least 3 letters. 太短了，單字至少 3 個字母。"); return; }
+  var s = cells.map(function(p){ return grid[p.r][p.c]; }).join("");
+  var rev = s.split("").reverse().join("");
+  if(s !== strip(w.word) && rev !== strip(w.word)){
+    gridEl.classList.remove("shake"); void gridEl.offsetWidth; gridEl.classList.add("shake");
+    var other = placed[s] || placed[rev];
+    toast(other ? "That's <b>" + other.word + "</b> — not the target. Listen again! 那是別的單字，再聽一次發音。"
+                : "Not the target word — listen again! 不是目標單字，再聽一次發音。");
+    return;
+  }
+  guided.phase = "copy"; lastWord = placed[strip(w.word)];
+  $("speakBtn").disabled = false;
+  recolor(); renderGuide();
+  toast("✅ Found it: <b>" + w.word + "</b> <span class='zh'>" + w.zh + "</span> — now copy it down. 找到了，抄寫下來。");
+  speak(w.word);
+}
+function checkGuideCopy(){
+  var w = guideTarget();
+  if(!w || guided.phase !== "copy") return;
+  var typed = strip($("guideCopyInput").value || "");
+  if(typed !== strip(w.word)){
+    var inp = $("guideCopyInput");
+    inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    toast("Check the spelling and copy it down again: <b>" + w.word + "</b> 檢查拼字，再抄寫一次。");
+    return;
+  }
+  guided.done[strip(w.word)] = true;
+  toast("🎉 Correct! <b>" + w.word + "</b> — next word. 答對了，下一題。");
+  nextGuide(true);
+}
+function setMode(m){
+  mode = m;
+  $("modeKwBtn").classList.toggle("on", m==="keywords");
+  $("modeKwBtn").classList.toggle("ghost", m!=="keywords");
+  $("modeGuideBtn").classList.toggle("on", m==="guided");
+  $("modeGuideBtn").classList.toggle("ghost", m!=="guided");
+  $("guidePanel").hidden = m !== "guided";
+  $("hintBtn").hidden = m === "guided";
+  if(m === "guided" && !guided.order.length) startGuided();
+  if(m === "guided" && guideTarget()){
+    renderGuide();
+    toast("🎧 Listen and find the word. 聽發音，找出這個單字。");
+    speak(guideTarget().word);
+  }
+  if(m === "keywords")
+    toast(keywords.length>=3 ? "✨ Your 3 keywords are set. 三個關鍵字已定案。"
+                              : "👀 Look at the grid… 你最先看到哪個字？");
+  recolor(); updateBar();
+}
+function setWordSet(n){
+  currentSet = n;
+  $("set48Btn").classList.toggle("on", n===48);
+  $("set48Btn").classList.toggle("ghost", n!==48);
+  $("set72Btn").classList.toggle("on", n===72);
+  $("set72Btn").classList.toggle("ghost", n!==72);
+  if(n === 72){
+    WORDS = DATA.words72;
+    setPuzzle(DATA.grid72, DATA.placed72, DATA.cols72, DATA.rows72);
+  } else {
+    WORDS = DATA.selected;
+    setPuzzle(DATA.classroom.grid, DATA.classroom.placed, DATA.classroom.cols, DATA.classroom.rows);
+  }
+  setMode("guided");
+}
+$("set48Btn").addEventListener("click", function(){ if(currentSet!==48) setWordSet(48); });
+$("set72Btn").addEventListener("click", function(){ if(currentSet!==72) setWordSet(72); });
+$("modeKwBtn").addEventListener("click", function(){
+  if(currentSet !== 48){ currentSet = 48; WORDS = DATA.selected;
+    $("set48Btn").classList.add("on"); $("set48Btn").classList.remove("ghost");
+    $("set72Btn").classList.remove("on"); $("set72Btn").classList.add("ghost");
+    setPuzzle(DATA.classroom.grid, DATA.classroom.placed, DATA.classroom.cols, DATA.classroom.rows);
+  } else setMode("keywords");
+});
+$("modeGuideBtn").addEventListener("click", function(){ setMode("guided"); });
+$("guideListen").addEventListener("click", function(){
+  var w=guideTarget(); if(w) speak(w.word);
+});
+$("guideHint").addEventListener("click", function(){
+  var w=guideTarget(); if(!w || guided.phase==="copy") return;
+  hintCount++; guided.hintLevel=Math.min(3, guided.hintLevel+1); updateBar();
+  var cells=placed[strip(w.word)].cells;
+  var first=cellEl(cells[0][0],cells[0][1]);
+  first.classList.remove("hintcell"); void first.offsetWidth; first.classList.add("hintcell");
+  if(guided.hintLevel>=3){
+    var last=cellEl(cells[cells.length-1][0],cells[cells.length-1][1]);
+    last.classList.remove("hintcell"); void last.offsetWidth; last.classList.add("hintcell");
+  }
+  renderGuide(); speak(w.word);
+  toast("💡 Hint " + guided.hintLevel + " / 3： " + w.pos + " " + w.zh + " — listen and look at the flashing letter. 聽發音，看閃爍的字母。");
+});
+$("guideSkip").addEventListener("click", function(){
+  var w=guideTarget(); if(!w) return;
+  guided.order.push(guided.order.splice(guided.idx,1)[0]);
+  guided.phase="find"; guided.hintLevel=0;
+  renderGuide(); recolor();
+  toast("⏭ Skipped — it will come back later. 跳過，之後會再出現。");
+  if(guideTarget()) speak(guideTarget().word);
+});
+$("guideCopyBtn").addEventListener("click", checkGuideCopy);
+$("guideCopyInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") checkGuideCopy();
+});
+
+function showKeywords(){
+  finished = true;
+  $("keyCard").hidden = false;
+  $("keyChips").innerHTML = keywords.map(function(w){
+    return '<span class="chip">' + w.word + ' <small>' + w.zh + '</small></span>';
+  }).join("");
+  confetti();
+  setTimeout(function(){
+    toast("✨ These are your 2027 keywords! Now write your sentence below. 關鍵字出爐，在下面寫下你的 2027 句子！");
+  }, 900);
+}
+function confetti(){
+  var box = document.createElement("div"); box.className = "confetti";
+  var colors = ["#d97706","#059669","#343a6b","#db2777","#f2cf7e"];
+  for(var i=0;i<70;i++){
+    var p = document.createElement("i");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.background = colors[i%colors.length];
+    p.style.animationDelay = (Math.random()*0.7) + "s";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); }, 3400);
+}
+
+/* ---------- buttons ---------- */
+$("hintBtn").addEventListener("click", function(){
+  var left = WORDS.filter(function(w){ return !found[strip(w.word)]; });
+  if(!left.length) return;
+  hintCount++; updateBar();
+  var w = left[Math.floor(Math.random()*left.length)];
+  var first = placed[strip(w.word)].cells[0];
+  var el = cellEl(first[0], first[1]);
+  el.classList.remove("hintcell"); void el.offsetWidth; el.classList.add("hintcell");
+  speak(w.word);
+  toast("💡 Hint: listen — " + (w.pos||"") + " " + w.zh + "（B3" + w.lesson + "）, it starts at the flashing letter. 聽發音，它從閃爍的字母開始。");
+});
+$("speakBtn").addEventListener("click", function(){ if(lastWord) speak(lastWord.word); });
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.9;
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+    var pref = ["Enhanced","Premium","Google US English","Samantha","Ava","Allison","Jenny","Aria"];
+    for(var i=0;i<pref.length;i++){
+      var hit = vs.filter(function(v){ return v.name.indexOf(pref[i]) >= 0; })[0];
+      if(hit){ u.voice = hit; break; }
+    }
+    if(!u.voice && vs.length) u.voice = vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+$("copyBtn").addEventListener("click", function(){
+  var text = "My 2027 keywords: " + keywords.map(function(w){ return w.word; }).join(", ") +
+             "\n" + ($("sentence").value.trim() || "In 2027, I want to … because …");
+  function done(){ $("copyMsg").textContent = "Copied! 已複製 ✓"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ $("copyMsg").textContent = text; }
+    ta.remove();
+  }
+});
+
+/* ---------- shuffle: generate a fresh puzzle in the browser ---------- */
+var FORBIDDEN = {};
+WORDS.forEach(function(w){ FORBIDDEN[strip(w.word)] = true; });
+function generate(){
+  for(var attempt=0; attempt<60; attempt++){
+    var g = [], r, c;
+    for(r=0;r<ROWS;r++){ g.push([]); for(c=0;c<COLS;c++) g[r].push(null); }
+    var order = WORDS.slice().sort(function(a,b){ return strip(b.word).length - strip(a.word).length; });
+    var placedList = [], okAll = true;
+    for(var wi=0; wi<order.length && okAll; wi++){
+      var w = order[wi], s = strip(w.word), best = null;
+      for(var t=0;t<500;t++){
+        var horiz = Math.random() < 0.55, cells = [], i;
+        if(horiz){
+          if(s.length > COLS) continue;
+          r = Math.floor(Math.random()*ROWS); c = Math.floor(Math.random()*(COLS-s.length+1));
+          for(i=0;i<s.length;i++) cells.push([r,c+i]);
+        } else {
+          if(s.length > ROWS) continue;
+          r = Math.floor(Math.random()*(ROWS-s.length+1)); c = Math.floor(Math.random()*COLS);
+          for(i=0;i<s.length;i++) cells.push([r+i,c]);
+        }
+        var ok = true, cross = 0, adj = 0, set = {};
+        cells.forEach(function(cell){ set[cell[0]+","+cell[1]] = 1; });
+        for(i=0;i<cells.length;i++){
+          var cur = g[cells[i][0]][cells[i][1]];
+          if(cur !== null){ if(cur !== s[i]){ ok=false; break; } cross++; }
+        }
+        if(!ok) continue;
+        cells.forEach(function(cell){
+          [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+            var nr=cell[0]+d[0], nc=cell[1]+d[1];
+            if(set[nr+","+nc]) return;
+            if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&g[nr][nc]!==null) adj++;
+          });
+        });
+        var score = cross*1.2 - adj*1.8 + Math.random()*3;
+        if(!best || score > best.score) best = {score:score, cells:cells};
+      }
+      if(!best){ okAll = false; break; }
+      best.cells.forEach(function(cell,i){ g[cell[0]][cell[1]] = s[i]; });
+      placedList.push({word:w.word, zh:w.zh, lesson:w.lesson, cells:best.cells});
+    }
+    if(!okAll) continue;
+    // fill with random letters, then fix accidental selected words
+    var FREQ = "ETAOINSHRDLUCMFWYPVBGKQJXZ";
+    var placedCells = {};
+    placedList.forEach(function(p){ p.cells.forEach(function(cell){ placedCells[cell[0]+","+cell[1]]=1; }); });
+    for(r=0;r<ROWS;r++) for(c=0;c<COLS;c++)
+      if(g[r][c] === null) g[r][c] = FREQ[Math.floor(Math.random()*FREQ.length)];
+    var clean = false;
+    for(var fix=0; fix<200 && !clean; fix++){
+      clean = true;
+      outer:
+      for(var d=0; d<2; d++) for(r=0;r<ROWS;r++) for(c=0;c<COLS;c++){
+        var str = "", cells2 = [], rr=r, cc=c;
+        while(rr<ROWS && cc<COLS && str.length<14){
+          str += g[rr][cc]; cells2.push([rr,cc]);
+          if(str.length>=3 && FORBIDDEN[str]){
+            var own = placedList.some(function(p){
+              return strip(p.word)===str && p.cells.length===cells2.length &&
+                     p.cells.every(function(cell,i){ return cell[0]===cells2[i][0]&&cell[1]===cells2[i][1]; });
+            });
+            var inside = placedList.some(function(p){
+              var set2={}; p.cells.forEach(function(cell){ set2[cell[0]+","+cell[1]]=1; });
+              return cells2.every(function(cell){ return set2[cell[0]+","+cell[1]]; });
+            });
+            if(!own && !inside){
+              var free = cells2.filter(function(cell){ return !placedCells[cell[0]+","+cell[1]]; });
+              if(!free.length){ clean=false; break outer; }
+              var pick = free[Math.floor(Math.random()*free.length)];
+              g[pick[0]][pick[1]] = FREQ[Math.floor(Math.random()*FREQ.length)];
+              clean = false; break outer;
+            }
+          }
+          if(d===0) cc++; else rr++;
+        }
+      }
+    }
+    if(clean) return {grid:g.map(function(row){ return row.join(""); }), placed:placedList};
+  }
+  return null;
+}
+$("shuffleBtn").addEventListener("click", function(){
+  var wasGuided = mode === "guided";
+  var p = generate();
+  if(p){ setPuzzle(p.grid, p.placed);
+         if(wasGuided){ setMode("guided"); toast("🔀 New puzzle! 新字陣，繼續聽音找字。"); }
+         else toast("🔀 New puzzle! 新字陣，重新找你的三個關鍵字。"); }
+  else toast("Could not shuffle — try again. 換字陣失敗，再按一次。");
+});
+window.addEventListener("resize", function(){
+  renderGrid(); recolor();
+});
+
+setPuzzle(DATA.classroom.grid, DATA.classroom.placed);
+</script>
+</body>
+</html>
