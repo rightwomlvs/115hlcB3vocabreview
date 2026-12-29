@@ -742,16 +742,17 @@ function evaluateFree(cells){
   }
   var w = placed[key];
   var meta = deckBaseWords().filter(function(item){ return strip(item.word) === key; })[0] || w;
+  var already = !!freeState.found[key];
   freeState.lastWord = meta;
+  if(!already) freeState.found[key] = true;
+  recolor();
   $("speakBtn").disabled = false;
-  speak(meta.word);
-  if(freeState.found[key]){
+  speak(meta.word);  // highlight first, then read aloud to confirm + review
+  if(already){
     toast("🔊 <b>" + meta.word + "</b> <span class='zh'>" + (meta.pos||"") + " " + meta.zh +
           "（B3" + meta.lesson + "）</span> — already found, listen again. 已找到，再聽一次複習。");
     return;
   }
-  freeState.found[key] = true;
-  recolor();
   var total = deckBaseWords().length;
   var n = Object.keys(freeState.found).length;
   toast("🔊 <b>" + meta.word + "</b> <span class='zh'>" + (meta.pos||"") + " " + meta.zh +
@@ -1092,8 +1093,9 @@ function speak(text){
       if(hit){ u.voice = hit; break; }
     }
     if(!u.voice && vs.length) u.voice = vs[0];
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
+    if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    if(speechSynthesis.resume) speechSynthesis.resume();
+    setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 80);
   }catch(e){}
 }
 
