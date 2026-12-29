@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>2026 Words of the Year｜閱讀與 Word Usage 練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Marcellus&family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f1e3;
+  --ink:#343a6b;
+  --muted:#5f627d;
+  --card:#fffaf0;
+  --line:#d8cfb4;
+  --gold:#f2cf7e;
+  --gold-ink:#6b4e12;
+  --accent:#b45309;
+  --ok:#14532d;
+  --bad:#9a3b2e;
+  --font-ui:"Nunito","Noto Sans TC",system-ui,sans-serif;
+  --font-zhuyin:"Bpmf Huninn","Nunito","Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font-zhuyin);line-height:1.75;overflow-x:hidden}
+body.no-zhuyin{font-family:var(--font-ui)}
+.wrap{max-width:920px;width:100%;margin:0 auto;padding:16px 14px 48px}
+.nav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
+.nav-tab{font-family:var(--font-ui);font-weight:800;font-size:14px;text-decoration:none;
+  border:1.5px solid var(--ink);border-radius:999px;padding:7px 15px;color:var(--ink);background:var(--card);display:inline-flex;align-items:center;gap:5px}
+.nav-tab.on{background:var(--ink);color:#fff}
+.top-utils{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-family:"Marcellus",Georgia,serif;font-weight:400;text-align:center;font-size:clamp(26px,5vw,40px);line-height:1.32;margin:6px 0 4px}
+.sub{text-align:center;margin:4px 0 14px;font-size:clamp(15px,2.8vw,17.5px)}
+.student-bar{background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 12px;margin:10px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.student-bar label{font-family:var(--font-ui);font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:5px}
+.student-bar input{font-family:var(--font-ui);font-size:14px;font-weight:700;padding:6px 10px;
+  border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:96px}
+.student-bar input#stuName{width:120px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:20px}
+.para{font-size:17px;margin:10px 0}
+.pnum{display:inline-block;background:var(--ink);color:#fff;border-radius:50%;width:24px;height:24px;
+  text-align:center;line-height:24px;font-size:14px;font-weight:900;vertical-align:2px;font-family:var(--font-ui)}
+.q{border-top:1.2px dashed var(--line);padding:9px 0}
+.q p{margin:4px 0;font-size:16px}
+.choice{display:block;margin:4px 0 4px 12px;font-size:15.5px;cursor:pointer}
+select{font-family:var(--font-ui);font-size:15px;font-weight:600;border:1.5px solid var(--ink);border-radius:8px;
+  padding:4px 8px;background:#fff;color:var(--ink);max-width:100%}
+button{font-family:var(--font-ui);font-weight:800;border:1.5px solid var(--ink);background:var(--ink);color:#fff;
+  border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14.5px;line-height:1.25}
+button.ghost{background:var(--card);color:var(--ink)}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button.sm{padding:5px 11px;font-size:13px}
+button.small{padding:3px 10px;font-size:13.5px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.fb{font-family:var(--font-ui);font-weight:800;min-height:20px;font-size:14px;margin-top:3px}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+.score{font-family:var(--font-ui);font-size:17px;font-weight:900;margin:0 8px}
+textarea{width:100%;font-family:var(--font-ui);font-size:15.5px;border:1.5px solid var(--line);border-radius:10px;
+  padding:10px;background:#fff;color:var(--ink);min-height:82px}
+.wordchips span{display:inline-block;background:#efe6cd;border:1.2px solid var(--line);border-radius:999px;
+  padding:4px 12px;margin:3px;font-family:var(--font-ui);font-weight:800;font-size:14.5px;cursor:pointer}
+.kw-carry{background:#fff6dc;border:1.5px dashed #d9b153;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:var(--font-ui);font-size:14px}
+.kw-pill{display:inline-block;background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:2px 10px;font-weight:800;margin:2px 4px 2px 0;cursor:pointer}
+.status-msg{font-family:var(--font-ui);font-size:14px;font-weight:700}
+.status-msg.ok{color:var(--ok)}
+.status-msg.err{color:var(--bad)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot{font-family:var(--font-ui);color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:18px}
+.foot a{color:var(--ink)}
+@media (max-width:640px){
+  .wrap{padding:12px 10px 36px}
+  .card{padding:13px 13px}
+  .student-bar input{width:76px}
+  .student-bar input#stuName{width:100px}
+}
+@media print{
+  body{background:#fff;font-family:var(--font-ui)}
+  .no-print{display:none!important}
+  .card{border-color:#bbb;break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-utils no-print">
+    <button class="ghost sm" id="zhuyinBtn" type="button">注音：開</button>
+    <button class="ghost sm" id="resetWotyBtn" type="button">🗑️ 清除本頁作答</button>
+  </div>
+
+  <nav class="nav-tabs no-print" aria-label="Activity switcher">
+    <a class="nav-tab" id="linkVocab" href="./index.html">🔍 單字尋寶 &amp; 2027 關鍵字</a>
+    <a class="nav-tab on" href="./woty2026.html">📰 2026 年度詞彙閱讀練習</a>
+  </nav>
+
+  <h1>2026 Words of the Year<br>Human, Agency &amp; Slopaganda</h1>
+  <div class="sub">2026 年度詞彙新聞閱讀 · Word Usage 練習 · 翰林 III B3L1–B3L6</div>
+
+  <div class="student-bar no-print">
+    <label>班級 <input id="stuClass" type="text" placeholder="如 資二甲" maxlength="16"></label>
+    <label>座號 <input id="stuSeat" type="text" inputmode="numeric" placeholder="如 05" maxlength="6"></label>
+    <label>姓名 <input id="stuName" type="text" placeholder="選填 / 姓名" maxlength="20"></label>
+    <span class="status-msg" style="color:var(--muted)">與單字尋寶同步暫存</span>
+  </div>
+
+  <div class="card no-print" style="text-align:center">
+    <button type="button" onclick="window.print()">🖨 Print 學習單</button>
+    <span id="totalScore" class="score">Score 分數：0 / 33</span>
+  </div>
+
+  <section class="card" data-section="match">
+    <h2>A. Warm-up: Match the Words 配對年度詞彙</h2>
+    <p>五家字典，五個字。先猜猜看每個字的意思，讀完文章再回來確認。<code>mogging</code> 和 <code>maxxing</code> 是網路俚語，認識就好，不必用在正式寫作。</p>
+    <div class="q" data-answer="0"><p><b>1. maxxing</b> <select name="m0"><option value="">— 選中文意思 —</option><option value="3">AI 製作並大量散播的低品質宣傳</option><option value="0">把一件事做到極致／優化到最滿</option><option value="4">自主行動、照自己意志做決定的能力</option><option value="1">壓過別人、搶盡風頭（俚語）</option><option value="2">人的；有人性的（相對於機器）</option></select></p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>2. mogging</b> <select name="m1"><option value="">— 選中文意思 —</option><option value="3">AI 製作並大量散播的低品質宣傳</option><option value="0">把一件事做到極致／優化到最滿</option><option value="4">自主行動、照自己意志做決定的能力</option><option value="1">壓過別人、搶盡風頭（俚語）</option><option value="2">人的；有人性的（相對於機器）</option></select></p><div class="fb"></div></div>
+    <div class="q" data-answer="2"><p><b>3. human</b> <select name="m2"><option value="">— 選中文意思 —</option><option value="3">AI 製作並大量散播的低品質宣傳</option><option value="0">把一件事做到極致／優化到最滿</option><option value="4">自主行動、照自己意志做決定的能力</option><option value="1">壓過別人、搶盡風頭（俚語）</option><option value="2">人的；有人性的（相對於機器）</option></select></p><div class="fb"></div></div>
+    <div class="q" data-answer="3"><p><b>4. slopaganda</b> <select name="m3"><option value="">— 選中文意思 —</option><option value="3">AI 製作並大量散播的低品質宣傳</option><option value="0">把一件事做到極致／優化到最滿</option><option value="4">自主行動、照自己意志做決定的能力</option><option value="1">壓過別人、搶盡風頭（俚語）</option><option value="2">人的；有人性的（相對於機器）</option></select></p><div class="fb"></div></div>
+    <div class="q" data-answer="4"><p><b>5. agency</b> <select name="m4"><option value="">— 選中文意思 —</option><option value="3">AI 製作並大量散播的低品質宣傳</option><option value="0">把一件事做到極致／優化到最滿</option><option value="4">自主行動、照自己意志做決定的能力</option><option value="1">壓過別人、搶盡風頭（俚語）</option><option value="2">人的；有人性的（相對於機器）</option></select></p><div class="fb"></div></div>
+    <button class="check no-print" type="button" data-scope="match">Check 檢查 A</button>
+  </section>
+
+  <section class="card">
+    <h2>B. Reading: Five Words, One Story 新聞閱讀</h2>
+    <p class="no-print">按 🔊 可以聽每一段朗讀。第三冊單字藏在文章裡，讀的時候找找看：<code>research</code>、<code>judgment</code>、<code>reliable</code>、<code>essential</code>、<code>preserve</code>、<code>express</code>、<code>opinion</code>、<code>consider</code>。</p>
+    <p class="para"><span class="pnum">1</span> Every December, big English dictionaries choose a Word of the Year. The word does not have to be new. It should show what people talked about, worried about, or searched for during the year. In 2026, five dictionaries chose five different words, but together they tell one story: life with AI. <button class="ghost small listen no-print" type="button" data-text="Every December, big English dictionaries choose a Word of the Year. The word does not have to be new. It should show what people talked about, worried about, or searched for during the year. In 2026, five dictionaries chose five different words, but together they tell one story: life with AI.">🔊</button></p>
+    <p class="para"><span class="pnum">2</span> Dictionary.com chose maxxing in October. It means pushing one part of your life to the maximum, for example trying to look as attractive as possible. In November, Collins chose mogging, a slang word for outshining other people. Both words show a strong wish to stand out online. <button class="ghost small listen no-print" type="button" data-text="Dictionary.com chose maxxing in October. It means pushing one part of your life to the maximum, for example trying to look as attractive as possible. In November, Collins chose mogging, a slang word for outshining other people. Both words show a strong wish to stand out online.">🔊</button></p>
+    <p class="para"><span class="pnum">3</span> Cambridge Dictionary chose a very old word: human. As AI can now write, draw, and talk, people have started to say human-made or human-written to show that a person, not a machine, did the work. Cambridge said the choice reflects a new value on human creativity and connection. <button class="ghost small listen no-print" type="button" data-text="Cambridge Dictionary chose a very old word: human. As AI can now write, draw, and talk, people have started to say human-made or human-written to show that a person, not a machine, did the work. Cambridge said the choice reflects a new value on human creativity and connection.">🔊</button></p>
+    <p class="para"><span class="pnum">4</span> Oxford chose slopaganda on December 1. The word blends slop, low-quality AI content, and propaganda, information used to push a point of view. Oxford said use of the word rose by 1,300% in one year. Emotionally persuasive AI videos and posts can now be made and shared at a speed and scale never seen before, so readers need good judgment and reliable sources. <button class="ghost small listen no-print" type="button" data-text="Oxford chose slopaganda on December 1. The word blends slop, low-quality AI content, and propaganda, information used to push a point of view. Oxford said use of the word rose by 1,300% in one year. Emotionally persuasive AI videos and posts can now be made and shared at a speed and scale never seen before, so readers need good judgment and reliable sources.">🔊</button></p>
+    <p class="para"><span class="pnum">5</span> On December 14, Merriam-Webster chose agency. Here it does not mean a travel agency. It means the ability to act and exert your own will. As AI agents began to make decisions for people, many people worried about losing control, but they also showed a new resolve to take it back. <button class="ghost small listen no-print" type="button" data-text="On December 14, Merriam-Webster chose agency. Here it does not mean a travel agency. It means the ability to act and exert your own will. As AI agents began to make decisions for people, many people worried about losing control, but they also showed a new resolve to take it back.">🔊</button></p>
+    <p class="para"><span class="pnum">6</span> So the five words form a circle. Online, people are maxxing and mogging to be seen. AI fills their feeds with slopaganda. Then they ask: What is still human? And who is in control? The answer may be the most essential skill for 2027: preserve your agency. Do your own research, express your opinion with evidence, and consider before you share. <button class="ghost small listen no-print" type="button" data-text="So the five words form a circle. Online, people are maxxing and mogging to be seen. AI fills their feeds with slopaganda. Then they ask: What is still human? And who is in control? The answer may be the most essential skill for 2027: preserve your agency. Do your own research, express your opinion with evidence, and consider before you share.">🔊</button></p>
+  </section>
+
+  <section class="card" data-section="reading">
+    <h2>C. Reading Check 閱讀理解</h2>
+    <div class="q" data-answer="1" data-exp="五個字共同指向 AI 如何改變生活與人的選擇。"><p><b>1.</b> What is the main idea of the article?</p><label class="choice"><input type="radio" name="r0" value="0"> AI will replace all dictionaries.</label><label class="choice"><input type="radio" name="r0" value="1"> The 2026 words of the year show how AI changed daily life and human choices.</label><label class="choice"><input type="radio" name="r0" value="2"> Slang words are better than old words.</label><div class="fb"></div></div>
+    <div class="q" data-answer="1" data-exp="human-made／human-written 用來和 AI 產出區分。"><p><b>2.</b> Why did Cambridge choose human?</p><label class="choice"><input type="radio" name="r1" value="0"> Because it is a new slang word.</label><label class="choice"><input type="radio" name="r1" value="1"> Because people now mark work as human-made to separate it from AI work.</label><label class="choice"><input type="radio" name="r1" value="2"> Because humans search dictionaries more than machines.</label><div class="fb"></div></div>
+    <div class="q" data-answer="1" data-exp="slop（低品質 AI 內容）+ propaganda（宣傳）。"><p><b>3.</b> Slopaganda is a blend of which two words?</p><label class="choice"><input type="radio" name="r2" value="0"> slow + panda</label><label class="choice"><input type="radio" name="r2" value="1"> slop + propaganda</label><label class="choice"><input type="radio" name="r2" value="2"> social + program</label><div class="fb"></div></div>
+    <div class="q" data-answer="1" data-exp="agency 在此是自主行動與做決定的能力，不是旅行社。"><p><b>4.</b> In paragraph 5, agency is closest in meaning to ___.</p><label class="choice"><input type="radio" name="r3" value="0"> a company that sells trips</label><label class="choice"><input type="radio" name="r3" value="1"> the ability to act and make your own choices</label><label class="choice"><input type="radio" name="r3" value="2"> a secret government office</label><div class="fb"></div></div>
+    <div class="q" data-answer="2" data-exp="牛津統計相對使用頻率年增 1,300%。"><p><b>5.</b> According to Oxford, use of slopaganda rose by ___ in one year.</p><label class="choice"><input type="radio" name="r4" value="0"> 13%</label><label class="choice"><input type="radio" name="r4" value="1"> 130%</label><label class="choice"><input type="radio" name="r4" value="2"> 1,300%</label><div class="fb"></div></div>
+    <div class="q" data-answer="2" data-exp="preserve your agency：自己查證、用證據表達、分享前先考慮。"><p><b>6.</b> What does the writer suggest readers do in 2027?</p><label class="choice"><input type="radio" name="r5" value="0"> Share posts faster than AI.</label><label class="choice"><input type="radio" name="r5" value="1"> Stop using the Internet.</label><label class="choice"><input type="radio" name="r5" value="2"> Do research, use evidence, and consider before sharing.</label><div class="fb"></div></div>
+    <button class="check no-print" type="button" data-scope="reading">Check 檢查 C</button>
+  </section>
+
+  <section class="card" data-section="cloze">
+    <h2>D. Word Usage: Textbook Words in the News 第三冊單字用法</h2>
+    <p>選出最適合的單字填入新聞句子。Word bank 字庫點一下可以聽發音：</p>
+    <p class="wordchips no-print"><span>research</span><span>judgment</span><span>reliable</span><span>express</span><span>aware</span><span>essential</span><span>preserve</span><span>consider</span><span>challenging</span><span>opinion</span></p>
+    <div class="q" data-answer="0"><p><b>1.</b> Before you share a shocking video, do some <select name="c0"><option value="">— choose —</option><option value="0">research</option><option value="1">flavor</option><option value="2">deadline</option></select> and check the source.</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>2.</b> A <select name="c1"><option value="">— choose —</option><option value="0">sparkling</option><option value="1">reliable</option><option value="2">wealthy</option></select> source is one you can trust.</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>3.</b> Good <select name="c2"><option value="">— choose —</option><option value="0">judgment</option><option value="1">nutrition</option><option value="2">elegance</option></select> helps you decide what is true and what is not.</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>4.</b> Students should <select name="c3"><option value="">— choose —</option><option value="0">preserve</option><option value="1">express</option><option value="2">survive</option></select> their opinion with evidence, not only feelings.</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>5.</b> Are you <select name="c4"><option value="">— choose —</option><option value="0">aware</option><option value="1">fond</option><option value="2">fit</option></select> of how much time you spend online?</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>6.</b> Keeping control of your choices is <select name="c5"><option value="">— choose —</option><option value="0">essential</option><option value="1">various</option><option value="2">physical</option></select> in the age of AI.</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>7.</b> We must <select name="c6"><option value="">— choose —</option><option value="0">update</option><option value="1">preserve</option><option value="2">admire</option></select> our agency and not let machines decide everything.</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>8.</b> <select name="c7"><option value="">— choose —</option><option value="0">Consider</option><option value="1">Praise</option><option value="2">Dare</option></select> the downside before you use a new AI tool for homework.</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>9.</b> Learning to check AI content is <select name="c8"><option value="">— choose —</option><option value="0">challenging</option><option value="1">attractive</option><option value="2">legal</option></select> but useful.</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>10.</b> In my <select name="c9"><option value="">— choose —</option><option value="0">opinion</option><option value="1">effort</option><option value="2">option</option></select>, human-made work will become more valuable.</p><div class="fb"></div></div>
+    <button class="check no-print" type="button" data-scope="cloze">Check 檢查 D</button>
+  </section>
+
+  <section class="card" data-section="colloc">
+    <h2>E. Collocations &amp; Word Forms 搭配詞與字形</h2>
+    <div class="q" data-answer="0"><p><b>1.</b> human-<select name="e0"><option value="">— choose —</option><option value="0">made</option><option value="1">agency</option><option value="2">slop</option></select> work （人做的作品）</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>2.</b> human <select name="e1"><option value="">— choose —</option><option value="0">made</option><option value="1">agency</option><option value="2">maxxing</option></select> （人類自主權）</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>3.</b> an AI <select name="e2"><option value="">— choose —</option><option value="0">agent</option><option value="1">agency</option><option value="2">human</option></select> （能自己做事的 AI 代理）</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>4.</b> make a <select name="e3"><option value="">— choose —</option><option value="0">research</option><option value="1">judgment</option><option value="2">opinion</option></select> （做判斷）</p><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>5.</b> do <select name="e4"><option value="">— choose —</option><option value="0">judgment</option><option value="1">research</option><option value="2">agency</option></select> （做研究）</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>6.</b> express an <select name="e5"><option value="">— choose —</option><option value="0">opinion</option><option value="1">effort</option><option value="2">issue</option></select> （表達意見）</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>7.</b> be aware <select name="e6"><option value="">— choose —</option><option value="0">of</option><option value="1">with</option><option value="2">for</option></select> （意識到）</p><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>8.</b> a reliable <select name="e7"><option value="">— choose —</option><option value="0">source</option><option value="1">slop</option><option value="2">feed</option></select> （可靠來源）</p><div class="fb"></div></div>
+    <button class="check no-print" type="button" data-scope="colloc">Check 檢查 E</button>
+  </section>
+
+  <section class="card" data-section="factop">
+    <h2>F. Fact or Opinion? 事實還是意見（複習 L5）</h2>
+    <div class="q" data-answer="0"><p><b>1.</b> Oxford chose slopaganda on December 1, 2026.</p><label class="choice"><input type="radio" name="f0" value="0"> Fact 事實</label><label class="choice"><input type="radio" name="f0" value="1"> Opinion 意見</label><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>2.</b> AI content is always more interesting than human work.</p><label class="choice"><input type="radio" name="f1" value="0"> Fact 事實</label><label class="choice"><input type="radio" name="f1" value="1"> Opinion 意見</label><div class="fb"></div></div>
+    <div class="q" data-answer="0"><p><b>3.</b> Use of slopaganda rose by 1,300% in one year, Oxford said.</p><label class="choice"><input type="radio" name="f2" value="0"> Fact 事實</label><label class="choice"><input type="radio" name="f2" value="1"> Opinion 意見</label><div class="fb"></div></div>
+    <div class="q" data-answer="1"><p><b>4.</b> Everyone should stop using social media in 2027.</p><label class="choice"><input type="radio" name="f3" value="0"> Fact 事實</label><label class="choice"><input type="radio" name="f3" value="1"> Opinion 意見</label><div class="fb"></div></div>
+    <button class="check no-print" type="button" data-scope="factop">Check 檢查 F</button>
+  </section>
+
+  <section class="card">
+    <h2>G. Your Turn: My Word for 2027 你的年度詞</h2>
+    <p>Which 2026 word best describes your year? Which word do you want for 2027 — maybe one of your three keywords?
+    用至少兩個第三冊單字寫 3–4 句。</p>
+    <div id="kwCarryBox" class="kw-carry" hidden>
+      ✨ 你在「單字尋寶」找到的 2027 關鍵字（點一下可聽發音）：<span id="kwCarryList"></span>
+    </div>
+    <p style="color:var(--muted)">My word for 2026 is ___ because ___. In 2027, I want to preserve my agency by ___. I will consider ___ and express my opinion with ___.</p>
+    <textarea id="writing" placeholder="Write here…"></textarea>
+    <div class="bar no-print" style="margin-top:10px">
+      <button id="copyBtn" type="button">📋 Copy My Result 複製我的結果</button>
+      <button class="ok" id="submitBtn" type="button">📤 送出給老師（試算表）</button>
+      <span id="copyMsg" class="status-msg"></span>
+    </div>
+  </section>
+
+  <div class="foot">
+    資料來源（2026 年 12 月新聞，本文為 CEFR A2–B1 改寫，非原文）：Oxford 選 slopaganda（使用頻率年增 1,300%），
+    <a href="https://www.aljazeera.com/amp/news/2026/12/1/slopaganda-wins-oxford-word-of-the-year-amid-rising-fears-of-ai-influence" target="_blank" rel="noopener">Al Jazeera, Dec 1, 2026</a>；
+    Merriam-Webster 選 agency（Dec 14），
+    <a href="https://www.koreatimes.co.kr/world/20261214/merriam-webster-declares-agency-its-word-of-the-year" target="_blank" rel="noopener">The Korea Times / AP, Dec 14, 2026</a>；
+    Cambridge 選 human（Nov 18），
+    <a href="https://goodfaithmedia.org/why-human-is-cambridge-dictionarys-word-of-the-year-for-2026-and-what-it-says-about-our-ai-era/" target="_blank" rel="noopener">Good Faith Media, Dec 28, 2026</a>；
+    五字總覽見
+    <a href="https://today.line.me/tw/v3/article/Vx6JDDL" target="_blank" rel="noopener">Cheers 快樂工作人，Dec 26, 2026</a>。
+    注意：12 月初曾有錯誤報導稱韋氏選了 doomscrolling，官方 12 月 14 日公布的是 agency——這也是為什麼要查證來源。
+  </div>
+</div>
+
+<script>
+"use strict";
+var SHARED_KEY = "b3vocabreview_state_v3";
+var WOTY_KEY = "b3vocabreview_woty2026_v1";
+var GAS_STORAGE_KEY = "b3vocabreview_gas_url";
+var DEFAULT_GAS_URL = "";
+var TOTAL_Q = 33;
+var startTs = Date.now();
+var zhuyinOn = true;
+var scores = {};
+var carriedKeywords = [];
+
+var $ = function(id){ return document.getElementById(id); };
+
+function getGasUrl(){
+  try{
+    var p = new URLSearchParams(window.location.search).get("gas");
+    if(p && /^https:\/\/script\.google\.com\/macros\/s\//.test(p)){
+      localStorage.setItem(GAS_STORAGE_KEY, p.trim());
+      return p.trim();
+    }
+    var saved = localStorage.getItem(GAS_STORAGE_KEY);
+    if(saved) return saved;
+  }catch(e){}
+  return DEFAULT_GAS_URL;
+}
+
+function applyZhuyin(){
+  document.body.classList.toggle("no-zhuyin", !zhuyinOn);
+  $("zhuyinBtn").textContent = zhuyinOn ? "注音：開" : "注音：關";
+}
+
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.92;
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+    var pref = ["Enhanced","Premium","Google US English","Samantha","Ava","Allison","Jenny","Aria"];
+    for(var i=0;i<pref.length;i++){
+      var hit = vs.filter(function(v){ return v.name.indexOf(pref[i]) >= 0; })[0];
+      if(hit){ u.voice = hit; break; }
+    }
+    if(!u.voice && vs.length) u.voice = vs[0];
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function loadSharedContext(){
+  try{
+    var raw = localStorage.getItem(SHARED_KEY);
+    if(!raw) return;
+    var s = JSON.parse(raw);
+    if(typeof s.zhuyinOn === "boolean") zhuyinOn = s.zhuyinOn;
+    if(s.stuClass) $("stuClass").value = s.stuClass;
+    if(s.stuSeat) $("stuSeat").value = s.stuSeat;
+    if(s.stuName) $("stuName").value = s.stuName;
+    if(s.kwState && Array.isArray(s.kwState.keywords) && s.kwState.keywords.length){
+      carriedKeywords = s.kwState.keywords;
+      $("kwCarryBox").hidden = false;
+      $("kwCarryList").innerHTML = carriedKeywords.map(function(w){
+        return '<span class="kw-pill" data-say="' + w.word + '">' + w.word + '（' + w.zh + '）🔊</span>';
+      }).join("");
+    }
+  }catch(e){}
+}
+
+function saveSharedStudent(){
+  try{
+    var raw = localStorage.getItem(SHARED_KEY);
+    var s = raw ? JSON.parse(raw) : {};
+    s.stuClass = $("stuClass").value;
+    s.stuSeat = $("stuSeat").value;
+    s.stuName = $("stuName").value;
+    s.zhuyinOn = zhuyinOn;
+    localStorage.setItem(SHARED_KEY, JSON.stringify(s));
+  }catch(e){}
+}
+
+function saveWoty(){
+  try{
+    var answers = {};
+    document.querySelectorAll("select[name]").forEach(function(sel){ answers[sel.name] = sel.value; });
+    document.querySelectorAll("input[type=radio]:checked").forEach(function(r){ answers[r.name] = r.value; });
+    localStorage.setItem(WOTY_KEY, JSON.stringify({
+      answers: answers,
+      scores: scores,
+      writing: $("writing").value
+    }));
+  }catch(e){}
+}
+
+function loadWoty(){
+  try{
+    var raw = localStorage.getItem(WOTY_KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d.answers){
+      Object.keys(d.answers).forEach(function(name){
+        var sel = document.querySelector('select[name="' + name + '"]');
+        if(sel) sel.value = d.answers[name];
+        var rad = document.querySelector('input[type="radio"][name="' + name + '"][value="' + d.answers[name] + '"]');
+        if(rad) rad.checked = true;
+      });
+    }
+    if(d.scores){
+      scores = d.scores;
+      updateTotalScore();
+    }
+    if(typeof d.writing === "string") $("writing").value = d.writing;
+  }catch(e){}
+}
+
+function updateTotalScore(){
+  var tr = 0;
+  Object.keys(scores).forEach(function(k){ tr += scores[k][0]; });
+  $("totalScore").textContent = "Score 分數：" + tr + " / " + TOTAL_Q;
+  return tr;
+}
+
+function setMsg(el, text, cls){
+  el.textContent = text;
+  el.className = "status-msg" + (cls ? " " + cls : "");
+}
+
+document.querySelectorAll(".listen").forEach(function(b){
+  b.addEventListener("click", function(){ speak(b.dataset.text); });
+});
+document.querySelectorAll(".wordchips span").forEach(function(s){
+  s.addEventListener("click", function(){ speak(s.textContent); });
+});
+$("kwCarryList").addEventListener("click", function(e){
+  var pill = e.target.closest("[data-say]");
+  if(pill) speak(pill.dataset.say);
+});
+
+document.querySelectorAll("button.check").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var card = btn.closest(".card"), qs = card.querySelectorAll(".q"), right = 0;
+    qs.forEach(function(q){
+      var ans = q.dataset.answer, sel = q.querySelector("select"), picked = null;
+      if(sel) picked = sel.value;
+      else { var r = q.querySelector("input[type=radio]:checked"); picked = r ? r.value : ""; }
+      var fb = q.querySelector(".fb");
+      if(picked === ""){
+        fb.textContent = "⚠️ 請先選擇答案。";
+        fb.className = "fb bad";
+      } else if(picked === ans){
+        right++;
+        fb.textContent = "✅ Correct!";
+        fb.className = "fb ok";
+      } else {
+        fb.textContent = "❌ Try again. 再想想。" + (q.dataset.exp ? " " + q.dataset.exp : "");
+        fb.className = "fb bad";
+      }
+    });
+    scores[btn.dataset.scope] = [right, qs.length];
+    updateTotalScore();
+    btn.textContent = "Check 檢查（" + right + " / " + qs.length + "）";
+    saveWoty();
+  });
+});
+
+function validateWriting(){
+  var w = ($("writing").value || "").trim();
+  if(!w){
+    $("writing").focus();
+    setMsg($("copyMsg"), "✍️ 請先在 G 區寫下你的 2027 句子！", "err");
+    return null;
+  }
+  return w;
+}
+
+$("copyBtn").addEventListener("click", function(){
+  var tr = updateTotalScore();
+  var stu = [($("stuClass").value||"").trim(), ($("stuSeat").value||"").trim(), ($("stuName").value||"").trim()].filter(Boolean).join(" ");
+  var kwText = carriedKeywords.length ? ("\nKeywords: " + carriedKeywords.map(function(w){ return w.word; }).join(", ")) : "";
+  var w = ($("writing").value || "").trim();
+  var text = (stu ? stu + "\n" : "") + "2026 Words of the Year — Score: " + tr + " / " + TOTAL_Q + kwText + (w ? ("\n" + w) : "");
+  function done(){
+    setMsg($("copyMsg"), "Copied! 已複製 ✓", "ok");
+    setTimeout(function(){ if($("copyMsg").textContent.indexOf("Copied") >= 0) setMsg($("copyMsg"), "", ""); }, 2600);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ setMsg($("copyMsg"), text, ""); }
+    ta.remove();
+  }
+});
+
+$("submitBtn").addEventListener("click", async function(){
+  var w = validateWriting();
+  if(!w) return;
+  var url = getGasUrl();
+  if(!url){
+    setMsg($("copyMsg"), "⚠️ 尚未設定老師的試算表網址（請先回「單字尋寶」頁尾設定，或按左邊複製結果）", "err");
+    return;
+  }
+  var c = ($("stuClass").value || "").trim();
+  var s = ($("stuSeat").value || "").trim();
+  if(!c || !s){
+    setMsg($("copyMsg"), "⚠️ 請先在上方填寫「班級」與「座號」再送出！", "err");
+    $("stuClass").focus();
+    return;
+  }
+  var btn = $("submitBtn");
+  btn.disabled = true;
+  setMsg($("copyMsg"), "⏳ 傳送中…", "");
+  try{
+    var tr = updateTotalScore();
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        className: c,
+        seatNumber: s,
+        studentName: $("stuName").value,
+        mode: "2026 WOTY Reading",
+        deck: "WOTY2026",
+        lessonFilter: "B3L1-L6",
+        keywords: carriedKeywords.map(function(k){ return k.word; }),
+        sentence: w,
+        completedCount: tr,
+        totalTarget: TOTAL_Q,
+        hintsUsed: 0,
+        durationSec: Math.round((Date.now() - startTs) / 1000),
+        details: { sectionScores: scores }
+      })
+    });
+    var txt = await res.text();
+    var json; try{ json = JSON.parse(txt); }catch(e){ json = { ok: false, error: txt }; }
+    if(!res.ok || !json.ok) throw new Error(json.error || ("HTTP " + res.status));
+    setMsg($("copyMsg"), "✅ 已成功送到老師的試算表！", "ok");
+  }catch(err){
+    setMsg($("copyMsg"), "❌ 傳送失敗：" + err.message, "err");
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+$("zhuyinBtn").addEventListener("click", function(){
+  zhuyinOn = !zhuyinOn;
+  applyZhuyin();
+  saveSharedStudent();
+});
+
+$("resetWotyBtn").addEventListener("click", function(){
+  if(!confirm("確定要清除本頁的題目作答與短文嗎？")) return;
+  localStorage.removeItem(WOTY_KEY);
+  location.reload();
+});
+
+["stuClass","stuSeat","stuName"].forEach(function(id){
+  $(id).addEventListener("input", saveSharedStudent);
+});
+$("writing").addEventListener("input", saveWoty);
+document.querySelectorAll("select, input[type=radio]").forEach(function(el){
+  el.addEventListener("change", saveWoty);
+});
+
+// Preserve ?gas= query when navigating back to index.html
+var gasParam = new URLSearchParams(window.location.search).get("gas");
+if(gasParam){
+  $("linkVocab").href = "./index.html?gas=" + encodeURIComponent(gasParam);
+}
+
+getGasUrl();
+loadSharedContext();
+applyZhuyin();
+loadWoty();
+</script>
+</body>
+</html>
