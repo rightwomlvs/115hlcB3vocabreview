@@ -33,6 +33,10 @@
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font-zhuyin);overflow-x:hidden}
   body.no-zhuyin{font-family:var(--font-ui)}
   .wrap{max-width:980px;width:100%;margin:0 auto;padding:16px 12px 44px}
+  .nav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
+  .nav-tab{font-family:var(--font-ui);font-weight:800;font-size:14px;text-decoration:none;
+    border:1.5px solid var(--ink);border-radius:999px;padding:7px 15px;color:var(--ink);background:var(--card);display:inline-flex;align-items:center;gap:5px}
+  .nav-tab.on{background:var(--ink);color:#fff}
   .top-utils{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
   h1{font-family:"Marcellus",Georgia,serif;font-weight:400;text-align:center;
      font-size:clamp(24px,5vw,42px);line-height:1.28;margin:4px 0 4px}
@@ -130,6 +134,11 @@
     <button class="ghost sm" id="zhuyinBtn" type="button">注音：開</button>
     <button class="ghost sm" id="resetLocalBtn" type="button">🗑️ 清除本機紀錄</button>
   </div>
+
+  <nav class="nav-tabs" aria-label="Activity switcher">
+    <a class="nav-tab on" href="./index.html">🔍 單字尋寶 &amp; 2027 關鍵字</a>
+    <a class="nav-tab" id="linkWoty" href="./woty2026.html">📰 2026 年度詞彙閱讀練習</a>
+  </nav>
 
   <h1>The first three words you see<br>are your keywords for 2027</h1>
   <div class="sub">最先看到的三個英文單字，就是你 2027 的關鍵字</div>
@@ -238,6 +247,7 @@
     <div class="bar" style="justify-content:flex-start">
       <button id="copyBtn" type="button">📋 Copy My Result 複製我的結果</button>
       <button class="ok" id="kwSubmitBtn" type="button">📤 送出給老師（試算表）</button>
+      <a class="nav-tab" id="linkWotyCard" href="./woty2026.html" style="font-size:13.5px;padding:7px 13px">📰 接著做 2026 年度詞彙閱讀 →</a>
       <span class="status-msg" id="copyMsg"></span>
     </div>
   </section>
@@ -1430,6 +1440,12 @@ window.addEventListener("resize", function(){
 });
 
 // Boot
+var gasParam = new URLSearchParams(window.location.search).get("gas");
+if(gasParam){
+  var q = "?gas=" + encodeURIComponent(gasParam);
+  $("linkWoty").href = "./woty2026.html" + q;
+  $("linkWotyCard").href = "./woty2026.html" + q;
+}
 getGasUrl();
 loadLocal();
 applyZhuyin();
